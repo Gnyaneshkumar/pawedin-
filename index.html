@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>PawedIn – The Ultimate Professional Dog Network</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐾</text></svg>"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600;700&family=Bebas+Neue&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --cream:#fdf6ec;--bark:#3b2a1a;--paw:#c8622a;--paw-light:#e8845a;
+  --gold:#e8b84b;--muted:#8a7060;--card-bg:#fff9f3;--border:#e8ddd0;
+  --success:#4caf7d;--tag-bg:#fce8d8;--danger:#e03c3c;
+  --teal:#1a6b5c;--teal2:#27a085;--chaos:#ff6b35;
+  --chat-primary:#1a6b5c;--chat-secondary:#27a085;--chat-light:#e6f5f1;
+  --chat-accent:#f0c040;--chat-bubble-bot:#edf7f4;--chat-border:#b2ddd4;--chat-text:#0f3d33;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--bark);min-height:100vh;overflow-x:hidden}
+
+/* ── NAV ── */
+nav{background:var(--bark);position:sticky;top:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:0 24px;height:60px;box-shadow:0 2px 12px rgba(59,42,26,0.3)}
+.nav-logo{font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--gold);display:flex;align-items:center;gap:8px;letter-spacing:-0.5px;flex-shrink:0}
+.nav-logo-sub{font-size:0.48rem;color:var(--gold);font-family:'DM Sans',sans-serif;font-weight:300;opacity:0.75;letter-spacing:0;margin-left:4px;line-height:1.3}
+.nav-links{display:flex;gap:6px}
+.nav-links button{background:none;border:none;cursor:pointer;color:#ccc;font-size:0.82rem;font-family:'DM Sans',sans-serif;padding:6px 12px;border-radius:20px;transition:all 0.2s;font-weight:500;white-space:nowrap}
+.nav-links button:hover,.nav-links button.active{background:var(--paw);color:#fff}
+.nav-right{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.nav-chaos-btn{background:linear-gradient(135deg,var(--danger),var(--chaos));color:#fff;border:none;padding:6px 14px;border-radius:20px;font-family:'DM Sans',sans-serif;font-size:0.75rem;font-weight:700;cursor:pointer;transition:opacity 0.2s;white-space:nowrap}
+.nav-chaos-btn:hover{opacity:0.85}
+.nav-premium{background:linear-gradient(135deg,var(--gold),var(--paw-light));color:var(--bark);border:none;padding:6px 14px;border-radius:20px;font-family:'DM Sans',sans-serif;font-size:0.75rem;font-weight:700;cursor:pointer;transition:opacity 0.2s;white-space:nowrap}
+.nav-premium:hover{opacity:0.85}
+.nav-avatar{width:34px;height:34px;border-radius:50%;background:var(--paw-light);display:flex;align-items:center;justify-content:center;font-size:1.2rem;cursor:pointer;border:2px solid var(--gold)}
+.search-bar{background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.15);border-radius:20px;padding:6px 14px;color:#fff;font-size:0.82rem;width:170px;font-family:'DM Sans',sans-serif;outline:none}
+.search-bar::placeholder{color:#aaa}
+.search-bar:focus{background:rgba(255,255,255,0.15);border-color:var(--gold)}
+@media(max-width:900px){.search-bar{display:none}.nav-links button{padding:5px 8px;font-size:0.75rem}}
+
+/* ── PAGES ── */
+.page{display:none}.page.active{display:block}
+
+/* ── FEED LAYOUT ── */
+.feed-layout{max-width:1100px;margin:0 auto;padding:28px 16px;display:grid;grid-template-columns:260px 1fr 280px;gap:22px;align-items:start}
+@media(max-width:900px){.feed-layout{grid-template-columns:1fr}.profile-sidebar,.right-sidebar{display:none}}
+
+/* ── LEFT SIDEBAR ── */
+.profile-sidebar{background:var(--card-bg);border:1px solid var(--border);border-radius:16px;overflow:hidden;position:sticky;top:80px}
+.profile-banner{height:72px;background:linear-gradient(135deg,var(--paw) 0%,var(--gold) 100%)}
+.profile-avatar-wrap{padding:0 20px;margin-top:-30px}
+.profile-avatar{width:64px;height:64px;border-radius:50%;border:3px solid var(--card-bg);background:var(--cream);display:flex;align-items:center;justify-content:center;font-size:2rem;box-shadow:0 2px 8px rgba(0,0,0,0.12)}
+.profile-info{padding:8px 20px 14px}
+.profile-name{font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:700;color:var(--bark)}
+.profile-headline{font-size:0.75rem;color:var(--muted);margin-top:2px;line-height:1.4}
+.profile-divider{border:none;border-top:1px solid var(--border);margin:10px 0}
+.profile-stat{display:flex;justify-content:space-between;align-items:center;padding:4px 20px;font-size:0.76rem;color:var(--muted)}
+.profile-stat strong{color:var(--paw);font-size:0.82rem}
+.premium-btn{margin:10px 20px 4px;background:linear-gradient(135deg,var(--gold),var(--paw-light));color:var(--bark);border:none;border-radius:20px;padding:8px 0;width:calc(100% - 40px);font-family:'DM Sans',sans-serif;font-weight:600;font-size:0.78rem;cursor:pointer;transition:opacity 0.2s}
+.premium-btn:hover{opacity:0.88}
+.premium-fine{font-size:0.58rem;color:var(--muted);padding:2px 20px 12px;text-align:center;display:block}
+
+/* ── POST BOX ── */
+.post-box{background:var(--card-bg);border:1px solid var(--border);border-radius:16px;padding:16px;margin-bottom:18px;display:flex;gap:12px}
+.post-box-avatar{width:44px;height:44px;border-radius:50%;background:var(--paw-light);display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0}
+.post-input{flex:1;background:var(--cream);border:1.5px solid var(--border);border-radius:24px;padding:10px 18px;font-family:'DM Sans',sans-serif;font-size:0.88rem;color:var(--bark);outline:none;cursor:pointer;transition:border-color 0.2s;resize:none;height:44px}
+.post-input:focus{border-color:var(--paw);height:100px}
+.post-actions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.post-action-btn{background:none;border:none;cursor:pointer;color:var(--muted);font-size:0.75rem;font-family:'DM Sans',sans-serif;padding:5px 9px;border-radius:8px;transition:background 0.2s;font-weight:500}
+.post-action-btn:hover{background:var(--tag-bg);color:var(--paw)}
+.submit-post-btn{margin-left:auto;background:var(--paw);color:#fff;border:none;border-radius:20px;padding:6px 18px;font-family:'DM Sans',sans-serif;font-size:0.8rem;font-weight:600;cursor:pointer;transition:background 0.2s}
+.submit-post-btn:hover{background:var(--paw-light)}
+
+/* ── FEED POSTS ── */
+.feed-post{background:var(--card-bg);border:1px solid var(--border);border-radius:16px;margin-bottom:16px;overflow:hidden;animation:fadeUp 0.4s ease both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.post-header{padding:16px 20px 0;display:flex;gap:12px;align-items:flex-start}
+.post-avatar{width:48px;height:48px;border-radius:50%;background:var(--cream);border:2px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:1.5rem;flex-shrink:0;cursor:pointer}
+.post-meta{flex:1}
+.post-author{font-weight:600;font-size:0.9rem;cursor:pointer;color:var(--bark)}
+.post-author:hover{color:var(--paw)}
+.post-role{font-size:0.72rem;color:var(--muted);margin-top:1px}
+.post-time{font-size:0.7rem;color:#b0a090;margin-top:2px}
+.post-menu{background:none;border:none;cursor:pointer;font-size:1.1rem;color:var(--muted);padding:4px}
+.post-body{padding:12px 20px;font-size:0.86rem;line-height:1.7;color:var(--bark)}
+.post-body .hashtag{color:var(--paw);font-weight:500}
+.post-image{width:100%;min-height:160px;background:var(--cream);display:flex;align-items:center;justify-content:center;font-size:5rem;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.post-stats{padding:6px 20px;font-size:0.73rem;color:var(--muted);display:flex;justify-content:space-between;border-bottom:1px solid var(--border)}
+.post-buttons{display:flex;padding:4px 12px}
+.react-btn{flex:1;background:none;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:0.8rem;color:var(--muted);font-weight:500;padding:8px 0;border-radius:8px;display:flex;align-items:center;justify-content:center;gap:5px;transition:background 0.2s,color 0.2s}
+.react-btn:hover{background:var(--tag-bg);color:var(--paw)}
+.react-btn.liked{color:var(--paw)}
+
+/* ── RIGHT SIDEBAR ── */
+.right-sidebar{display:flex;flex-direction:column;gap:14px;position:sticky;top:80px}
+.sidebar-card{background:var(--card-bg);border:1px solid var(--border);border-radius:16px;padding:16px}
+.sidebar-title{font-family:'Playfair Display',serif;font-size:0.95rem;margin-bottom:10px;color:var(--bark)}
+.trending-item{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid var(--border);font-size:0.78rem;cursor:pointer}
+.trending-item:last-child{border-bottom:none}
+.trending-tag{color:var(--paw);font-weight:600}
+.trending-count{color:var(--muted);font-size:0.7rem}
+.suggest-dog{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--border)}
+.suggest-dog:last-child{border-bottom:none}
+.suggest-ava{font-size:1.5rem}
+.suggest-info{flex:1}
+.suggest-name{font-weight:600;font-size:0.8rem}
+.suggest-role{font-size:0.7rem;color:var(--muted)}
+.connect-btn{background:none;border:1.5px solid var(--paw);color:var(--paw);font-family:'DM Sans',sans-serif;font-size:0.72rem;font-weight:600;padding:4px 10px;border-radius:20px;cursor:pointer;transition:all 0.2s}
+.connect-btn:hover,.connect-btn.connected{background:var(--paw);color:#fff}
+
+/* ── INNER PAGES ── */
+.page-inner{max-width:960px;margin:0 auto;padding:32px 16px}
+.section-heading{font-family:'Playfair Display',serif;font-size:1.5rem;margin-bottom:6px}
+.section-sub{color:var(--muted);font-size:0.86rem;margin-bottom:26px}
+.network-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px;margin-bottom:38px}
+.dog-card{background:var(--card-bg);border:1px solid var(--border);border-radius:16px;overflow:hidden;text-align:center;cursor:pointer;transition:transform 0.2s,box-shadow 0.2s}
+.dog-card:hover{transform:translateY(-4px);box-shadow:0 8px 28px rgba(59,42,26,0.12)}
+.dog-card-banner{height:56px;background:linear-gradient(135deg,var(--paw) 0%,var(--gold) 100%)}
+.dog-card-avatar{width:60px;height:60px;border-radius:50%;background:var(--cream);border:3px solid var(--card-bg);font-size:2rem;display:flex;align-items:center;justify-content:center;margin:-30px auto 8px;box-shadow:0 2px 8px rgba(0,0,0,0.1)}
+.dog-card-name{font-weight:700;font-size:0.86rem;padding:0 10px}
+.dog-card-role{font-size:0.7rem;color:var(--muted);padding:2px 10px 10px}
+.dog-card-btn{display:block;margin:0 14px 14px;background:none;border:1.5px solid var(--paw);color:var(--paw);font-family:'DM Sans',sans-serif;font-size:0.75rem;font-weight:600;padding:5px 0;width:calc(100% - 28px);border-radius:20px;cursor:pointer;transition:all 0.2s}
+.dog-card-btn:hover{background:var(--paw);color:#fff}
+.notif-dot{width:8px;height:8px;border-radius:50%;background:var(--gold);display:inline-block;margin-left:4px;vertical-align:middle}
+
+/* ── JOBS ── */
+.jobs-layout{display:grid;grid-template-columns:320px 1fr;gap:18px}
+@media(max-width:900px){.jobs-layout{grid-template-columns:1fr}.job-detail{display:none}}
+.job-list{display:flex;flex-direction:column;gap:9px}
+.job-item{background:var(--card-bg);border:1px solid var(--border);border-radius:12px;padding:14px;cursor:pointer;transition:border-color 0.2s,box-shadow 0.2s}
+.job-item:hover,.job-item.active{border-color:var(--paw);box-shadow:0 2px 12px rgba(200,98,42,0.12)}
+.job-company{display:flex;align-items:center;gap:10px;margin-bottom:7px}
+.job-logo{font-size:1.9rem}
+.job-company-name{font-size:0.78rem;color:var(--muted)}
+.job-title{font-weight:700;font-size:0.9rem}
+.job-meta{font-size:0.73rem;color:var(--muted);margin-top:3px}
+.job-tag{display:inline-block;background:var(--tag-bg);color:var(--paw);border-radius:20px;padding:2px 9px;font-size:0.68rem;font-weight:600;margin-top:7px}
+.job-detail{background:var(--card-bg);border:1px solid var(--border);border-radius:16px;padding:26px;position:sticky;top:80px}
+.job-detail-logo{font-size:3rem;margin-bottom:10px}
+.job-detail-title{font-family:'Playfair Display',serif;font-size:1.3rem}
+.job-detail-company{color:var(--paw);font-weight:600;margin:4px 0}
+.job-detail-meta{color:var(--muted);font-size:0.8rem;margin-bottom:14px}
+.apply-btn{background:var(--paw);color:#fff;border:none;border-radius:24px;padding:9px 24px;font-family:'DM Sans',sans-serif;font-size:0.85rem;font-weight:600;cursor:pointer;transition:background 0.2s;margin-right:8px}
+.apply-btn:hover{background:var(--paw-light)}
+.save-job-btn{background:none;border:1.5px solid var(--paw);color:var(--paw);border-radius:24px;padding:9px 18px;font-family:'DM Sans',sans-serif;font-size:0.85rem;font-weight:600;cursor:pointer;transition:all 0.2s}
+.save-job-btn:hover{background:var(--paw);color:#fff}
+.job-section-title{font-weight:700;margin:18px 0 7px;font-size:0.88rem}
+.job-desc{font-size:0.83rem;color:var(--muted);line-height:1.7}
+.job-desc li{margin-left:16px;margin-bottom:4px}
+
+/* ── PROFILE PAGE ── */
+.profile-page-banner{height:150px;background:linear-gradient(135deg,var(--bark) 0%,var(--paw) 60%,var(--gold) 100%);position:relative}
+.profile-page-card{background:var(--card-bg);border:1px solid var(--border);border-radius:16px;overflow:hidden;margin-bottom:18px}
+.profile-page-avatar{width:96px;height:96px;border-radius:50%;background:var(--cream);border:4px solid var(--card-bg);font-size:3.2rem;display:flex;align-items:center;justify-content:center;position:absolute;bottom:-48px;left:28px;box-shadow:0 4px 16px rgba(0,0,0,0.12)}
+.profile-page-info{padding:58px 28px 22px}
+.profile-page-name{font-family:'Playfair Display',serif;font-size:1.5rem}
+.profile-page-headline{font-size:0.87rem;color:var(--muted);margin:4px 0 10px}
+.badge-row{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}
+.badge{background:var(--tag-bg);color:var(--paw);border-radius:20px;padding:3px 12px;font-size:0.72rem;font-weight:600}
+.profile-buttons{display:flex;gap:9px;flex-wrap:wrap}
+.profile-section{background:var(--card-bg);border:1px solid var(--border);border-radius:16px;padding:22px 28px;margin-bottom:14px}
+.profile-section h3{font-family:'Playfair Display',serif;font-size:1.05rem;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--border)}
+.exp-item{display:flex;gap:14px;margin-bottom:18px}
+.exp-icon{font-size:2rem}
+.exp-title{font-weight:700;font-size:0.88rem}
+.exp-company{color:var(--paw);font-size:0.8rem;font-weight:600}
+.exp-dates{font-size:0.73rem;color:var(--muted);margin:2px 0}
+.exp-desc{font-size:0.8rem;color:var(--muted);line-height:1.65;margin-top:4px}
+.skill-tags{display:flex;gap:7px;flex-wrap:wrap}
+.skill-tag{background:var(--cream);border:1px solid var(--border);border-radius:8px;padding:5px 12px;font-size:0.76rem;font-weight:500;display:flex;align-items:center;gap:5px}
+.skill-endorse{color:var(--gold)}
+
+/* ── MODALS ── */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(59,42,26,0.55);z-index:300;align-items:center;justify-content:center;backdrop-filter:blur(4px)}
+.modal-overlay.open{display:flex}
+.modal{background:var(--card-bg);border-radius:20px;padding:28px 30px;max-width:440px;width:92%;animation:modalIn 0.3s ease;border:1px solid var(--border);box-shadow:0 20px 60px rgba(59,42,26,0.2);position:relative}
+@keyframes modalIn{from{opacity:0;transform:scale(0.9) translateY(20px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.modal h2{font-family:'Playfair Display',serif;font-size:1.3rem;margin-bottom:4px}
+.modal p{color:var(--muted);font-size:0.83rem;margin-bottom:18px}
+.modal-close{position:absolute;top:14px;right:18px;background:none;border:none;cursor:pointer;font-size:1.3rem;color:var(--muted)}
+.form-group{margin-bottom:12px}
+.form-group label{display:block;font-size:0.78rem;font-weight:600;margin-bottom:5px}
+.form-group input,.form-group select,.form-group textarea{width:100%;padding:9px 13px;border:1.5px solid var(--border);border-radius:10px;font-family:'DM Sans',sans-serif;font-size:0.83rem;background:var(--cream);color:var(--bark);outline:none;transition:border-color 0.2s}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--paw)}
+.modal-submit{background:var(--paw);color:#fff;border:none;border-radius:24px;padding:10px 0;width:100%;font-family:'DM Sans',sans-serif;font-size:0.88rem;font-weight:700;cursor:pointer;transition:background 0.2s;margin-top:4px}
+.modal-submit:hover{background:var(--paw-light)}
+
+/* ── TOAST ── */
+.toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%);background:var(--bark);color:var(--gold);padding:11px 22px;border-radius:24px;font-size:0.83rem;font-weight:600;box-shadow:0 8px 28px rgba(0,0,0,0.2);z-index:999;opacity:0;transition:opacity 0.3s;pointer-events:none;white-space:nowrap;max-width:90vw;text-align:center}
+.toast.show{opacity:1}
+
+/* ── FOOTER ── */
+footer{text-align:center;padding:24px 16px;font-size:0.72rem;color:var(--muted);border-top:1px solid var(--border);margin-top:32px}
+footer a{color:var(--paw);text-decoration:none}
+
+/* ══════════════════════════════════════════════
+   CHAOS PAGE STYLES
+══════════════════════════════════════════════ */
+.chaos-header{background:linear-gradient(135deg,var(--bark) 0%,#5a3e28 50%,var(--bark) 100%);padding:22px 28px 18px;text-align:center;position:relative;overflow:hidden}
+.chaos-header::before{content:'🐾🦴🐕🐿️🎾🐾🦴🐕🐿️🎾🐾🦴🐕';position:absolute;top:0;left:-20px;right:-20px;font-size:1.1rem;opacity:0.06;letter-spacing:8px;line-height:2.2;pointer-events:none;white-space:nowrap;overflow:hidden}
+.chaos-title{font-family:'Bebas Neue',sans-serif;font-size:2.4rem;color:var(--gold);letter-spacing:2px;line-height:1}
+.chaos-sub{font-size:0.82rem;color:rgba(255,255,255,0.6);margin-top:5px}
+.chaos-sub strong{color:var(--gold)}
+.chaos-layout{max-width:1100px;margin:0 auto;padding:24px 16px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px}
+@media(max-width:900px){.chaos-layout{grid-template-columns:1fr}}
+.section-card{background:var(--card-bg);border:1.5px solid var(--border);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;animation:slideUp 0.5s ease both}
+@keyframes slideUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.section-card:nth-child(1){animation-delay:0.05s}.section-card:nth-child(2){animation-delay:0.1s}.section-card:nth-child(3){animation-delay:0.15s}.section-card:nth-child(4){animation-delay:0.2s}.section-card:nth-child(5){animation-delay:0.25s}.section-card:nth-child(6){animation-delay:0.3s}
+.card-header{padding:14px 18px 11px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:9px}
+.card-icon{font-size:1.5rem}
+.card-title{font-family:'Playfair Display',serif;font-size:0.95rem;font-weight:700;color:var(--bark)}
+.card-subtitle{font-size:0.7rem;color:var(--muted);margin-top:1px}
+.card-body{padding:14px 18px;flex:1;display:flex;flex-direction:column;gap:11px}
+.btn-primary{background:linear-gradient(135deg,var(--paw),var(--paw-light));color:#fff;border:none;border-radius:24px;padding:10px 0;width:100%;font-family:'DM Sans',sans-serif;font-size:0.88rem;font-weight:700;cursor:pointer;transition:transform 0.15s,box-shadow 0.2s;box-shadow:0 4px 14px rgba(200,98,42,0.3)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(200,98,42,0.4)}
+.btn-chaos{background:linear-gradient(135deg,#e03c3c,#ff6b35);color:#fff;border:none;border-radius:24px;padding:10px 0;width:100%;font-family:'DM Sans',sans-serif;font-size:0.88rem;font-weight:700;cursor:pointer;transition:transform 0.15s,box-shadow 0.2s;box-shadow:0 4px 14px rgba(224,60,60,0.3)}
+.btn-chaos:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(224,60,60,0.4)}
+.btn-teal{background:linear-gradient(135deg,var(--teal),var(--teal2));color:#fff;border:none;border-radius:24px;padding:10px 0;width:100%;font-family:'DM Sans',sans-serif;font-size:0.88rem;font-weight:700;cursor:pointer;transition:transform 0.15s,box-shadow 0.2s;box-shadow:0 4px 14px rgba(26,107,92,0.3)}
+.btn-teal:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(26,107,92,0.4)}
+
+/* cringe post */
+.post-output{background:var(--cream);border:1.5px solid var(--border);border-radius:12px;padding:13px;font-size:0.8rem;line-height:1.7;color:var(--bark);min-height:76px;display:none;animation:fadeIn 0.4s ease}
+.post-output.visible{display:block}
+@keyframes fadeIn{from{opacity:0;transform:scale(0.97)}to{opacity:1;transform:scale(1)}}
+.post-author-row{display:flex;align-items:center;gap:8px;margin-bottom:7px}
+.post-ava{font-size:1.5rem}.post-meta-mini .name{font-weight:700;font-size:0.82rem}.post-meta-mini .role{font-size:0.68rem;color:var(--muted)}
+.post-text .hashtag{color:var(--paw);font-weight:600}
+.post-reactions{display:flex;gap:10px;margin-top:8px;padding-top:7px;border-top:1px solid var(--border);font-size:0.7rem;color:var(--muted)}
+.post-reactions span{cursor:pointer;transition:color 0.2s}.post-reactions span:hover{color:var(--paw)}
+.spin-btn{font-size:0.95rem;display:inline-block;transition:transform 0.4s}
+.spinning{animation:spin360 0.4s ease}
+@keyframes spin360{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+
+/* quiz */
+.quiz-question{font-size:0.83rem;font-weight:600;color:var(--bark);line-height:1.5;margin-bottom:4px}
+.quiz-scenario{background:linear-gradient(135deg,rgba(200,98,42,0.07),rgba(232,184,75,0.07));border-left:3px solid var(--paw);padding:9px 12px;border-radius:0 9px 9px 0;font-size:0.8rem;font-style:italic;color:var(--bark);margin-bottom:9px}
+.quiz-options{display:flex;flex-direction:column;gap:5px}
+.quiz-opt{background:var(--cream);border:1.5px solid var(--border);border-radius:9px;padding:8px 12px;font-size:0.8rem;cursor:pointer;transition:all 0.2s;text-align:left;font-family:'DM Sans',sans-serif;color:var(--bark);display:flex;align-items:center;gap:7px}
+.quiz-opt:hover{border-color:var(--paw);background:#fff3ec}
+.quiz-opt.selected{border-color:var(--success);background:#f0fdf4;color:var(--teal)}
+.quiz-opt.selected::after{content:"✓ CORRECT!";font-size:0.66rem;font-weight:700;color:var(--success);margin-left:auto}
+.quiz-result{background:linear-gradient(135deg,var(--success),#38b27a);color:#fff;border-radius:11px;padding:11px 14px;font-size:0.8rem;font-weight:600;text-align:center;display:none;animation:fadeIn 0.4s ease}
+.quiz-result.visible{display:block}
+.quiz-cert{font-size:0.68rem;opacity:0.85;margin-top:3px}
+.quiz-progress{height:4px;background:var(--border);border-radius:2px;margin-bottom:10px;overflow:hidden}
+.quiz-progress-bar{height:100%;background:linear-gradient(90deg,var(--paw),var(--gold));border-radius:2px;transition:width 0.4s ease;width:0%}
+
+/* premium */
+.premium-tier{border:2px solid var(--gold);border-radius:13px;overflow:hidden;margin-bottom:7px}
+.premium-tier-header{background:linear-gradient(135deg,var(--bark),#5a3e28);color:var(--gold);padding:9px 14px;font-family:'Playfair Display',serif;font-size:0.9rem;display:flex;justify-content:space-between;align-items:center}
+.premium-tier-price{font-size:0.72rem;font-family:'DM Sans',sans-serif;opacity:0.8}
+.premium-feature{display:flex;align-items:flex-start;gap:7px;padding:7px 11px;border-bottom:1px solid var(--border);font-size:0.76rem;color:var(--bark)}
+.premium-feature:last-child{border-bottom:none}
+.feat-worse{color:var(--danger);font-size:0.66rem;font-weight:600;display:block;margin-top:1px}
+.who-viewed{background:var(--cream);border:1px solid var(--border);border-radius:9px;padding:9px 12px;font-size:0.76rem}
+.who-viewed-title{font-weight:700;font-size:0.78rem;margin-bottom:5px;color:var(--bark)}
+.viewer-row{display:flex;align-items:center;gap:7px;padding:3px 0;border-bottom:1px solid var(--border);color:var(--muted)}
+.viewer-row:last-child{border-bottom:none}
+.viewer-ava{font-size:1rem}
+.viewer-suspicious{color:var(--danger);font-size:0.66rem;font-weight:600}
+.upgrade-chaos-note{font-size:0.7rem;color:var(--muted);text-align:center;font-style:italic;margin-top:3px}
+
+/* meeting scheduler */
+.calendar-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px}
+.cal-month{font-family:'Playfair Display',serif;font-size:0.95rem;font-weight:700}
+.cal-nav{background:none;border:1px solid var(--border);border-radius:7px;padding:3px 8px;cursor:pointer;font-size:0.78rem;color:var(--muted);transition:all 0.2s}
+.cal-nav:hover{background:var(--paw);color:#fff;border-color:var(--paw)}
+.meeting-list{display:flex;flex-direction:column;gap:5px}
+.meeting-item{border-radius:9px;padding:8px 11px;font-size:0.76rem;display:flex;align-items:flex-start;gap:9px;cursor:pointer;transition:transform 0.15s}
+.meeting-item:hover{transform:translateX(3px)}
+.meeting-time{font-weight:700;font-size:0.7rem;color:#fff;background:var(--paw);padding:2px 6px;border-radius:5px;flex-shrink:0;margin-top:1px}
+.meeting-name{font-weight:600;color:var(--bark)}
+.meeting-note{color:var(--muted);font-size:0.68rem;margin-top:1px}
+.add-meeting-btn{background:none;border:1.5px dashed var(--border);border-radius:9px;padding:8px;width:100%;font-family:'DM Sans',sans-serif;font-size:0.76rem;color:var(--muted);cursor:pointer;transition:all 0.2s;margin-top:3px}
+.add-meeting-btn:hover{border-color:var(--paw);color:var(--paw);background:#fff8f3}
+
+/* recruiter DM */
+.dm-stack{position:relative;min-height:115px}
+.dm-popup{background:#fff;border:1.5px solid var(--border);border-radius:13px;padding:13px 14px;font-size:0.76rem;box-shadow:0 8px 24px rgba(59,42,26,0.1);position:absolute;width:100%;top:0;left:0;transition:all 0.3s cubic-bezier(.34,1.56,.64,1);animation:dmSlide 0.4s ease}
+@keyframes dmSlide{from{opacity:0;transform:translateY(-10px) scale(0.95)}to{opacity:1;transform:translateY(0) scale(1)}}
+.dm-popup.stacked-1{transform:translateY(5px) scale(0.97);z-index:1;opacity:0.6;pointer-events:none}
+.dm-popup.stacked-2{transform:translateY(10px) scale(0.94);z-index:0;opacity:0.3;pointer-events:none}
+.dm-top{display:flex;align-items:center;gap:7px;margin-bottom:7px}
+.dm-avatar{font-size:1.5rem}
+.dm-sender-name{font-weight:700;font-size:0.8rem}
+.dm-company{font-size:0.68rem;color:var(--muted)}
+.dm-verified{font-size:0.62rem;background:var(--paw);color:#fff;padding:1px 5px;border-radius:5px;margin-left:3px}
+.dm-body{line-height:1.6;color:var(--bark);font-style:italic}
+.dm-highlight{color:var(--paw);font-weight:600;font-style:normal}
+.dm-actions{display:flex;gap:5px;margin-top:9px}
+.dm-btn{flex:1;border:none;border-radius:20px;padding:5px;font-family:'DM Sans',sans-serif;font-size:0.7rem;font-weight:600;cursor:pointer;transition:all 0.2s}
+.dm-accept{background:var(--paw);color:#fff}.dm-accept:hover{background:var(--paw-light)}
+.dm-decline{background:var(--cream);border:1.5px solid var(--border);color:var(--muted)}.dm-decline:hover{border-color:var(--danger);color:var(--danger)}
+.dm-counter{text-align:center;font-size:0.7rem;color:var(--muted);margin-top:7px}
+.dm-counter strong{color:var(--paw)}
+
+/* desperation */
+.desperation-track{display:flex;flex-direction:column;gap:5px;margin-bottom:10px}
+.desp-day{display:flex;align-items:center;gap:9px;padding:7px 11px;border-radius:9px;border:1.5px solid var(--border);cursor:pointer;transition:all 0.2s}
+.desp-day.active{border-color:var(--paw);background:#fff3ec;box-shadow:0 2px 8px rgba(200,98,42,0.12)}
+.desp-day:hover{border-color:var(--paw)}
+.desp-ava{font-size:1.6rem;transition:filter 0.3s}
+.desp-label{font-size:0.76rem;font-weight:600;color:var(--bark)}
+.desp-sub{font-size:0.66rem;color:var(--muted);margin-top:1px}
+.desp-day.active .desp-label{color:var(--paw)}
+.desp-preview{background:var(--cream);border:1.5px solid var(--border);border-radius:13px;padding:13px;text-align:center;display:none}
+.desp-preview.visible{display:block;animation:fadeIn 0.3s ease}
+.desp-big-ava{font-size:3.5rem;margin-bottom:7px;display:block}
+.desp-profile-name{font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:700}
+.desp-profile-sub{font-size:0.72rem;color:var(--muted);margin-top:3px;line-height:1.5}
+.open-to-work-frame{display:inline-block;background:linear-gradient(135deg,var(--success),#38b27a);color:#fff;font-size:0.62rem;font-weight:700;padding:2px 8px;border-radius:9px;margin-top:5px;letter-spacing:0.05em}
+.desperation-meter{height:5px;background:var(--border);border-radius:3px;margin-top:9px;overflow:hidden}
+.desperation-fill{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--success),var(--gold),var(--paw),var(--danger));transition:width 0.6s cubic-bezier(.34,1.56,.64,1)}
+
+/* ══════════════════════════════════════════════
+   BARKBOT CAREER CHAT (teal)
+══════════════════════════════════════════════ */
+.chat-fab{position:fixed;bottom:102px;right:28px;z-index:500;width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--chat-primary) 0%,var(--chat-secondary) 100%);border:none;cursor:pointer;box-shadow:0 6px 24px rgba(26,107,92,0.42);font-size:1.5rem;display:flex;align-items:center;justify-content:center;transition:transform 0.2s,box-shadow 0.2s;color:#fff}
+.chat-fab:hover{transform:scale(1.1);box-shadow:0 10px 32px rgba(26,107,92,0.5)}
+.chat-fab .fab-badge{position:absolute;top:2px;right:2px;width:13px;height:13px;border-radius:50%;background:var(--chat-accent);border:2px solid #fff;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.25)}}
+.chat-window{position:fixed;bottom:170px;right:28px;z-index:500;width:355px;max-height:540px;background:#ffffff;border:1.5px solid var(--chat-border);border-radius:22px;box-shadow:0 20px 60px rgba(26,107,92,0.2);display:flex;flex-direction:column;overflow:hidden;transform:scale(0.85) translateY(20px);opacity:0;pointer-events:none;transition:transform 0.25s cubic-bezier(0.34,1.56,0.64,1),opacity 0.2s}
+.chat-window.open{transform:scale(1) translateY(0);opacity:1;pointer-events:all}
+.chat-header{background:linear-gradient(135deg,var(--chat-primary) 0%,var(--chat-secondary) 100%);padding:13px 16px;display:flex;align-items:center;gap:11px;flex-shrink:0}
+.chat-header-avatar{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,0.18);display:flex;align-items:center;justify-content:center;font-size:1.3rem;border:2px solid rgba(255,255,255,0.35)}
+.chat-header-info{flex:1}
+.chat-header-name{color:#fff;font-weight:700;font-size:0.9rem;font-family:'Playfair Display',serif}
+.chat-header-status{color:var(--chat-accent);font-size:0.7rem;margin-top:2px;display:flex;align-items:center;gap:4px}
+.status-dot{width:5px;height:5px;border-radius:50%;background:var(--chat-accent);display:inline-block;animation:pulse 2s infinite}
+.chat-close{background:rgba(255,255,255,0.15);border:none;cursor:pointer;color:rgba(255,255,255,0.85);font-size:0.95rem;padding:4px 6px;border-radius:50%;line-height:1;transition:all 0.2s}
+.chat-close:hover{background:rgba(255,255,255,0.3);color:#fff}
+.chat-messages{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:11px;scroll-behavior:smooth;background:#fafffe}
+.chat-messages::-webkit-scrollbar{width:4px}
+.chat-messages::-webkit-scrollbar-thumb{background:var(--chat-border);border-radius:2px}
+.chat-msg{display:flex;gap:7px;align-items:flex-end;animation:msgIn 0.25s ease both}
+@keyframes msgIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.chat-msg.user{flex-direction:row-reverse}
+.msg-avatar{width:28px;height:28px;border-radius:50%;font-size:0.95rem;display:flex;align-items:center;justify-content:center;flex-shrink:0;background:var(--chat-light);border:1.5px solid var(--chat-border)}
+.msg-bubble{max-width:240px;padding:9px 13px;border-radius:18px;font-size:0.81rem;line-height:1.6}
+.chat-msg.bot .msg-bubble{background:var(--chat-bubble-bot);border:1px solid var(--chat-border);border-bottom-left-radius:4px;color:var(--chat-text)}
+.chat-msg.user .msg-bubble{background:linear-gradient(135deg,var(--chat-primary),var(--chat-secondary));color:#fff;border-bottom-right-radius:4px}
+.msg-time{font-size:0.62rem;color:#9dbdb6;margin-top:2px;text-align:right}
+.chat-msg.bot .msg-time{text-align:left}
+.typing-indicator{display:flex;gap:4px;align-items:center;padding:9px 13px;background:var(--chat-bubble-bot);border:1px solid var(--chat-border);border-radius:18px;border-bottom-left-radius:4px;width:fit-content}
+.typing-dot{width:6px;height:6px;border-radius:50%;background:var(--chat-secondary);animation:typingBounce 1.2s infinite}
+.typing-dot:nth-child(2){animation-delay:0.2s}.typing-dot:nth-child(3){animation-delay:0.4s}
+@keyframes typingBounce{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-6px)}}
+.chat-suggestions{padding:0 14px 9px;display:flex;gap:5px;flex-wrap:wrap;flex-shrink:0;background:#fafffe}
+.chat-suggestion-btn{background:var(--chat-light);border:1.5px solid var(--chat-border);color:var(--chat-primary);border-radius:20px;padding:4px 10px;font-size:0.7rem;font-weight:600;font-family:'DM Sans',sans-serif;cursor:pointer;transition:all 0.18s;white-space:nowrap}
+.chat-suggestion-btn:hover{background:var(--chat-primary);color:#fff;border-color:var(--chat-primary);transform:translateY(-1px)}
+.chat-input-row{padding:10px 12px;border-top:1.5px solid var(--chat-border);display:flex;gap:7px;align-items:center;flex-shrink:0;background:#ffffff}
+.chat-input{flex:1;border:1.5px solid var(--chat-border);border-radius:20px;padding:8px 13px;font-family:'DM Sans',sans-serif;font-size:0.81rem;background:var(--chat-light);color:var(--chat-text);outline:none;transition:border-color 0.2s}
+.chat-input:focus{border-color:var(--chat-secondary);box-shadow:0 0 0 3px rgba(39,160,133,0.12)}
+.chat-input::placeholder{color:#7ab5aa}
+.chat-send-btn{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--chat-primary),var(--chat-secondary));border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:0.95rem;color:#fff;transition:all 0.2s;flex-shrink:0}
+.chat-send-btn:hover{transform:scale(1.1)}
+.chat-send-btn:disabled{background:#c8dbd9;cursor:not-allowed;transform:none}
+
+/* ══════════════════════════════════════════════
+   BISCUITBOT SALARY CHAT
+══════════════════════════════════════════════ */
+.sb-fab{position:fixed;bottom:28px;right:28px;z-index:500;width:60px;height:60px;border-radius:50%;background:linear-gradient(135deg,#c8622a,#e8b84b);border:none;cursor:pointer;box-shadow:0 6px 28px rgba(200,98,42,0.5);font-size:1.7rem;display:flex;align-items:center;justify-content:center;transition:transform 0.2s,box-shadow 0.2s;color:#fff;animation:fabBounce 2.5s ease-in-out infinite}
+@keyframes fabBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.sb-fab:hover{transform:scale(1.12) translateY(-3px)!important;box-shadow:0 12px 36px rgba(200,98,42,0.6)}
+.sb-fab-badge{position:absolute;top:0;right:0;width:17px;height:17px;border-radius:50%;background:#e03c3c;border:2.5px solid var(--cream);font-size:0.58rem;font-weight:800;color:#fff;display:flex;align-items:center;justify-content:center;animation:pulse 1.5s infinite}
+.sb-window{position:fixed;bottom:100px;right:28px;z-index:500;width:365px;max-height:570px;background:#fff9f3;border:2px solid #e8ddd0;border-radius:24px;box-shadow:0 24px 70px rgba(59,42,26,0.25);display:flex;flex-direction:column;overflow:hidden;transform:scale(0.82) translateY(24px);opacity:0;pointer-events:none;transition:transform 0.28s cubic-bezier(.34,1.56,.64,1),opacity 0.22s}
+.sb-window.open{transform:scale(1) translateY(0);opacity:1;pointer-events:all}
+.sb-header{background:linear-gradient(135deg,#3b2a1a 0%,#c8622a 60%,#e8b84b 100%);padding:13px 16px;display:flex;align-items:center;gap:11px;flex-shrink:0;position:relative;overflow:hidden}
+.sb-header::after{content:'🦴🐾🦴🐾🦴🐾';position:absolute;bottom:-4px;right:-4px;font-size:0.85rem;opacity:0.13;letter-spacing:3px}
+.sb-hava{width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,0.18);border:2.5px solid rgba(255,255,255,0.4);display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0;animation:headShake 4s ease-in-out infinite}
+@keyframes headShake{0%,100%{transform:rotate(0)}5%{transform:rotate(-8deg)}10%{transform:rotate(8deg)}15%{transform:rotate(-5deg)}20%{transform:rotate(0)}}
+.sb-hinfo{flex:1}
+.sb-hname{color:#fff;font-weight:800;font-size:0.95rem;font-family:'Playfair Display',serif}
+.sb-hstatus{color:#e8b84b;font-size:0.68rem;margin-top:2px;display:flex;align-items:center;gap:4px}
+.sb-dot{width:5px;height:5px;border-radius:50%;background:#4caf7d;display:inline-block;animation:pulse 2s infinite}
+.sb-close{background:rgba(255,255,255,0.15);border:none;cursor:pointer;color:rgba(255,255,255,0.8);font-size:0.95rem;padding:4px 7px;border-radius:50%;line-height:1;transition:all 0.2s}
+.sb-close:hover{background:rgba(255,255,255,0.3);color:#fff}
+.sb-ticker{background:#3b2a1a;padding:4px 0;overflow:hidden;flex-shrink:0;border-bottom:1px solid #e8ddd0}
+.sb-ticker-inner{display:flex;gap:28px;animation:tickerRoll 22s linear infinite;white-space:nowrap;width:max-content}
+@keyframes tickerRoll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.sb-ticker-item{font-size:0.65rem;font-weight:700;color:#e8b84b;display:flex;align-items:center;gap:5px}
+.sb-ticker-item span{color:#fff;font-weight:400}
+.sb-messages{flex:1;overflow-y:auto;padding:13px 13px 7px;display:flex;flex-direction:column;gap:9px;scroll-behavior:smooth;background:linear-gradient(180deg,#fff9f3 0%,#fdf6ec 100%)}
+.sb-messages::-webkit-scrollbar{width:4px}
+.sb-messages::-webkit-scrollbar-thumb{background:#e8ddd0;border-radius:2px}
+.sb-msg{display:flex;gap:7px;align-items:flex-end;animation:msgPop 0.3s cubic-bezier(.34,1.56,.64,1) both}
+@keyframes msgPop{from{opacity:0;transform:scale(0.85) translateY(10px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.sb-msg.user{flex-direction:row-reverse}
+.sb-mava{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.95rem;flex-shrink:0;background:#fce8d8;border:1.5px solid #e8ddd0}
+.sb-bubble{max-width:245px;padding:9px 13px;border-radius:18px;font-size:0.8rem;line-height:1.6;position:relative}
+.sb-msg.bot .sb-bubble{background:#fff;border:1.5px solid #e8ddd0;border-bottom-left-radius:4px;color:#3b2a1a;box-shadow:0 2px 8px rgba(59,42,26,0.06)}
+.sb-msg.user .sb-bubble{background:linear-gradient(135deg,#c8622a,#e8845a);color:#fff;border-bottom-right-radius:4px}
+.sb-time{font-size:0.6rem;color:#c0b0a0;margin-top:2px}
+.sb-msg.bot .sb-time{text-align:left}.sb-msg.user .sb-time{text-align:right}
+.salary-chip{display:inline-block;background:linear-gradient(135deg,#e8b84b,#c8622a);color:#fff;border-radius:9px;padding:2px 9px;font-size:0.75rem;font-weight:800;margin:2px 1px;box-shadow:0 2px 6px rgba(200,98,42,0.25)}
+.laugh-emoji{font-size:1rem;display:inline-block}
+.sb-typing{display:flex;gap:4px;align-items:center;padding:9px 13px;background:#fff;border:1.5px solid #e8ddd0;border-radius:18px;border-bottom-left-radius:4px;width:fit-content}
+.sb-tdot{width:6px;height:6px;border-radius:50%;background:#e8845a;animation:tBounce 1.2s infinite}
+.sb-tdot:nth-child(2){animation-delay:0.2s;background:#c8622a}.sb-tdot:nth-child(3){animation-delay:0.4s;background:#e8b84b}
+@keyframes tBounce{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-7px)}}
+.sb-chips{padding:0 13px 7px;display:flex;gap:5px;flex-wrap:wrap;flex-shrink:0;background:#fdf6ec;border-bottom:1px solid #f0e8d8}
+.sb-chip{background:#fce8d8;border:1.5px solid #f5d4bc;color:#c8622a;border-radius:20px;padding:4px 10px;font-size:0.68rem;font-weight:700;font-family:'DM Sans',sans-serif;cursor:pointer;transition:all 0.18s;white-space:nowrap}
+.sb-chip:hover{background:#c8622a;color:#fff;border-color:#c8622a;transform:translateY(-2px)}
+.sb-input-row{padding:9px 11px;border-top:1.5px solid #e8ddd0;display:flex;gap:7px;align-items:center;flex-shrink:0;background:#fff}
+.sb-input{flex:1;border:1.5px solid #e8ddd0;border-radius:20px;padding:8px 13px;font-family:'DM Sans',sans-serif;font-size:0.8rem;background:#fdf6ec;color:#3b2a1a;outline:none;transition:border-color 0.2s}
+.sb-input:focus{border-color:#c8622a;box-shadow:0 0 0 3px rgba(200,98,42,0.1)}
+.sb-input::placeholder{color:#c0a090}
+.sb-send{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#c8622a,#e8b84b);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:0.95rem;color:#fff;transition:all 0.2s;flex-shrink:0}
+.sb-send:hover{transform:scale(1.1)}.sb-send:disabled{background:#e8ddd0;cursor:not-allowed;transform:none}
+
+@media(max-width:500px){
+  .chat-window,.sb-window{width:calc(100vw - 32px);right:16px}
+  .chat-fab{right:92px;bottom:28px}.sb-fab{right:28px;bottom:28px}
+}
+</style>
+</head>
+<body>
+
+<!-- ════════════════ NAV ════════════════ -->
+<nav>
+  <div class="nav-logo">🐾 PawedIn
+    <span class="nav-logo-sub">the world's #1 dog business website*<br><span style="font-size:0.42rem;opacity:0.55">*there are no other dog business websites</span></span>
+  </div>
+  <div class="nav-links">
+    <button class="active" onclick="showPage('feed',this)">🏠 Home</button>
+    <button onclick="showPage('network',this)">🐕 Network</button>
+    <button onclick="showPage('jobs',this)">💼 Jobs</button>
+    <button onclick="showPage('profile',this)">😊 Me</button>
+    <button onclick="showPage('chaos',this)">🔥 Chaos Mode</button>
+  </div>
+  <div class="nav-right">
+    <input class="search-bar" placeholder="🔍 sniff something..."/>
+    <button class="nav-premium" onclick="showToast('💳 Card declined. Do you have bones instead?')">⭐ Premium Gold</button>
+    <div class="nav-avatar" title="Your profile">🐶</div>
+  </div>
+</nav>
+
+<!-- ════════════════ FEED PAGE ════════════════ -->
+<div id="page-feed" class="page active">
+  <div class="feed-layout">
+    <aside class="profile-sidebar">
+      <div class="profile-banner"></div>
+      <div class="profile-avatar-wrap"><div class="profile-avatar">🐶</div></div>
+      <div class="profile-info">
+        <div class="profile-name">Biscuit McFluffins, MBA</div>
+        <div class="profile-headline">Senior Stick Fetcher · Disrupting Fetch 🚀 · Full-Stack Zoomies · Certified Good Boy™ · Available for Belly Rubs (Mon–Fri, 9–5)</div>
+      </div>
+      <hr class="profile-divider"/>
+      <div class="profile-stat"><span>Profile viewers</span><strong>3 paws 😐</strong></div>
+      <div class="profile-stat"><span>Post impressions</span><strong>7 (mom x7)</strong></div>
+      <div class="profile-stat"><span>Connections</span><strong>843 🐾</strong></div>
+      <div style="font-size:0.62rem;color:var(--muted);padding:0 20px;margin-top:-4px;margin-bottom:4px">(843 connections, 2 of whom are actually Biscuit's mom)</div>
+      <button class="premium-btn" onclick="showToast('💳 Card declined. Do you have bones instead?')">Try Premium Gold 🌟 (first month free*)</button>
+      <span class="premium-fine">*not actually free</span>
+    </aside>
+    <main>
+      <div class="post-box">
+        <div class="post-box-avatar">🐶</div>
+        <div style="flex:1">
+          <textarea class="post-input" placeholder="Share a thought, Biscuit. Be professional. This is a professional website. Please." onclick="this.style.height='100px'" onblur="if(!this.value)this.style.height='44px'"></textarea>
+          <div class="post-actions">
+            <button class="post-action-btn">📸 Photo</button>
+            <button class="post-action-btn">🎾 Event</button>
+            <button class="post-action-btn">✍️ Article (min. 7 buzzwords)</button>
+            <button class="submit-post-btn" onclick="submitPost()">Post 🐾</button>
+          </div>
+        </div>
+      </div>
+      <div id="feed-posts"></div>
+    </main>
+    <aside class="right-sidebar">
+      <div class="sidebar-card">
+        <div class="sidebar-title">🔥 Trending (on this website only)</div>
+        <div id="trending-list"></div>
+      </div>
+      <div class="sidebar-card">
+        <div class="sidebar-title">🐕 Dogs You May Know<br><span style="font-size:0.62rem;font-weight:400;color:var(--muted);font-family:'DM Sans',sans-serif">(you do not know these dogs)</span></div>
+        <div id="suggest-list"></div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<!-- ════════════════ NETWORK PAGE ════════════════ -->
+<div id="page-network" class="page">
+  <div class="page-inner">
+    <h2 class="section-heading">Your Professional Pack 🐾</h2>
+    <p class="section-sub">You have <strong>843</strong> connections. Of these, <strong>841</strong> are dogs you met briefly at the park and will never see again. The other <strong>2</strong> are your mom (different accounts).</p>
+    <h3 style="font-size:0.95rem;margin-bottom:11px;font-weight:700">Dogs You May Know</h3>
+    <div class="network-grid" id="network-grid"></div>
+    <h3 style="font-size:0.95rem;margin-bottom:11px;font-weight:700">Connection Requests <span class="notif-dot"></span></h3>
+    <div class="network-grid" id="request-grid"></div>
+  </div>
+</div>
+
+<!-- ════════════════ JOBS PAGE ════════════════ -->
+<div id="page-jobs" class="page">
+  <div class="page-inner">
+    <h2 class="section-heading">Jobs for Good Boys &amp; Girls 💼</h2>
+    <p class="section-sub">Find your dream role. Treat allowance negotiable. Most listings posted by humans who do not know dogs are using this website.</p>
+    <div class="jobs-layout">
+      <div class="job-list" id="job-list"></div>
+      <div class="job-detail" id="job-detail"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ PROFILE PAGE ════════════════ -->
+<div id="page-profile" class="page">
+  <div class="page-inner" style="max-width:800px">
+    <div class="profile-page-card">
+      <div class="profile-page-banner"><div class="profile-page-avatar">🐶</div></div>
+      <div class="profile-page-info">
+        <div class="profile-page-name">Biscuit McFluffins, MBA, DFC*, GSMC†</div>
+        <div class="profile-page-headline">Senior Stick Fetcher · Disrupting Fetch Since 2021 · Full-Stack Zoomies Architect · Open to Belly Rubs · Speaker (any event, free or paid) · Thought Leader (self-declared)</div>
+        <div style="font-size:0.72rem;color:var(--muted);margin-bottom:4px">📍 Bark Park, Bonesbury • 843 connections</div>
+        <div style="font-size:0.6rem;color:var(--muted);margin-bottom:11px">*DFC = Dog Fetch Certification (self-administered) · †GSMC = Good Snout Management Certificate (made up)</div>
+        <div class="badge-row">
+          <span class="badge">🏅 Top Fetcher 2024 (self-nominated)</span>
+          <span class="badge">🎓 Puppy MBA (online, 6 weeks)</span>
+          <span class="badge">✅ Vaccinated</span>
+          <span class="badge">🐾 Open to Walks</span>
+          <span class="badge">🚫 Not a Cat</span>
+          <span class="badge">🧠 Thought Leader™</span>
+        </div>
+        <div class="profile-buttons">
+          <button class="apply-btn" onclick="openModal('edit-profile')">Edit Profile</button>
+          <button class="save-job-btn" onclick="showToast('📨 Your profile is now open to opportunities!')">Open to Work</button>
+        </div>
+      </div>
+    </div>
+    <div class="profile-section">
+      <h3>About 🐾</h3>
+      <p style="font-size:0.83rem;color:var(--muted);line-height:1.75">Visionary stick retrieval specialist with 4+ years disrupting the traditional fetch paradigm. I don't just fetch — I <em>ideate, prototype, and deploy</em> fetch solutions at scale.<br><br>
+Expert in squirrel surveillance (specialisation: Gerald, oak tree sector), couch real estate optimization (300% coverage increase Q2), and cross-functional relationships with the mailman (still in mediation).<br><br>
+In 2023 I gave a TED Talk in the living room. Nobody came. I gave it anyway. 47 minutes. About fetch.<br><br>
+I am writing a book: <strong>"Fetch Harder: The Dog's Guide to Disruption."</strong> It is 3 pages long. Two of them are blank.<br><br>
+Seeking roles where belly rubs are part of the compensation package, the mailman is not, and the couch is shared equitably.</p>
+    </div>
+    <div class="profile-section">
+      <h3>Experience 💼</h3>
+      <div class="exp-item">
+        <div class="exp-icon">🏡</div>
+        <div>
+          <div class="exp-title">Senior Good Boy (IC → Team Lead → IC again)</div>
+          <div class="exp-company">The Johnson Household</div>
+          <div class="exp-dates">Jan 2021 – Present · 4 yrs · Hybrid (couch + garden)</div>
+          <div class="exp-desc">Led daily patrol operations covering 1,200 sq ft. Optimized couch real estate by 300% via proprietary "diagonal sprawl" methodology (adopted by 0 other dogs). Maintained 100% tail-wagging SLA even during Q3 bath season — widely considered my most heroic quarter.<br><br><em>Key win:</em> Convinced management to upgrade kibble brand after a 14-day silent protest involving strategic bowl-staring.</div>
+        </div>
+      </div>
+      <div class="exp-item">
+        <div class="exp-icon">🌳</div>
+        <div>
+          <div class="exp-title">Squirrel Surveillance Analyst (Gerald Account)</div>
+          <div class="exp-company">Bark Park Corp.</div>
+          <div class="exp-dates">Mar 2019 – Dec 2020 · 1 yr 9 mo · On-site (the oak tree, specifically)</div>
+          <div class="exp-desc">Monitored 1 squirrel (Gerald) exclusively, against company guidance. Raised 3 false alarms. The third was correct but by then nobody listened.<br><br><em>Reason for leaving:</em> Gerald moved trees. I followed. Outside my jurisdiction. HR got involved.</div>
+        </div>
+      </div>
+      <div class="exp-item">
+        <div class="exp-icon">🚗</div>
+        <div>
+          <div class="exp-title">Head of Window Operations (Contract)</div>
+          <div class="exp-company">Pawber Technologies Inc.</div>
+          <div class="exp-dates">Jun 2018 – Feb 2019 · 8 mo · Mobile (in a car)</div>
+          <div class="exp-desc">Hung out of car windows on contract basis. Tongue deployment rate: 100%. Fell out once. Got back in. Resilience.<br><br><em>Reason for leaving:</em> The car was sold.</div>
+        </div>
+      </div>
+    </div>
+    <div class="profile-section">
+      <h3>Skills &amp; Endorsements 🌟</h3>
+      <div class="skill-tags" id="skill-tags"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ CHAOS PAGE ════════════════ -->
+<div id="page-chaos" class="page">
+  <div class="chaos-header">
+    <div class="chaos-title">PAWEDIN CHAOS EDITION</div>
+    <div class="chaos-sub">Professional suffering, now with <strong>6 features</strong> that definitely help your career 🐾</div>
+  </div>
+  <div class="chaos-layout">
+    <!-- 1. Cringe Post Generator -->
+    <div class="section-card" style="grid-column:span 2">
+      <div class="card-header"><div class="card-icon">✍️</div><div><div class="card-title">Cringe Post Generator</div><div class="card-subtitle">One click. Maximum LinkedIn energy.</div></div></div>
+      <div class="card-body">
+        <button class="btn-primary" onclick="generatePost()"><span class="spin-btn" id="spin">🎲</span> Generate Cringe Post</button>
+        <div class="post-output" id="post-output">
+          <div class="post-author-row"><div class="post-ava" id="post-ava">🐶</div><div class="post-meta-mini"><div class="name" id="post-name">Biscuit McFluffins</div><div class="role" id="post-role">Senior Stick Fetcher</div></div></div>
+          <div class="post-text" id="post-text"></div>
+          <div class="post-reactions">
+            <span onclick="showToast('🐾 You reacted!')">🐾 <span id="r1">0</span></span>
+            <span onclick="showToast('💬 Comments not coming soon')">💬 <span id="r2">0</span></span>
+            <span onclick="showToast('🔁 Reposted to 0 dogs')">🔁 Repost</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- 3. Premium -->
+    <div class="section-card">
+      <div class="card-header"><div class="card-icon">💎</div><div><div class="card-title">Premium Features</div><div class="card-subtitle">Makes everything worse. Premium.</div></div></div>
+      <div class="card-body">
+        <div class="premium-tier">
+          <div class="premium-tier-header">PawedIn Premium Gold<span class="premium-tier-price">147 bones/mo</span></div>
+          <div class="premium-feature"><span>🚫</span><div>Removes ads<span class="feat-worse">→ Adds 4 new "contextual" ads about dog food you already own</span></div></div>
+          <div class="premium-feature"><span>🤝</span><div>InMail credits (5/mo)<span class="feat-worse">→ All 5 auto-sent to the mailman</span></div></div>
+          <div class="premium-feature"><span>🏅</span><div>"Top Voice" badge<span class="feat-worse">→ Everyone can see you paid for this</span></div></div>
+          <div class="premium-feature"><span>📊</span><div>Profile analytics<span class="feat-worse">→ Shows you checked your own profile 47 times</span></div></div>
+        </div>
+        <div class="who-viewed">
+          <div class="who-viewed-title">👁️ Who Viewed Your Profile</div>
+          <div class="viewer-row"><span class="viewer-ava">🐱</span><span>Unknown cat <span class="viewer-suspicious">(probably judging you)</span></span></div>
+          <div class="viewer-row"><span class="viewer-ava">🐶</span><span>Yourself <span class="viewer-suspicious">(3 times this morning)</span></span></div>
+          <div class="viewer-row"><span class="viewer-ava">📬</span><span>The mailman <span class="viewer-suspicious">(doing research)</span></span></div>
+          <div class="viewer-row"><span class="viewer-ava">❓</span><span>Someone in <span class="viewer-suspicious">"Squirrel industry"</span></span></div>
+        </div>
+        <button class="btn-chaos" onclick="showToast('💳 Upgraded to Platinum! Nothing changed but the price.')">Upgrade to Platinum →</button>
+        <div class="upgrade-chaos-note">*Downgrade not available. You agreed to this in the Terms of Woof.</div>
+      </div>
+    </div>
+    <!-- 2. Quiz -->
+    <div class="section-card">
+      <div class="card-header"><div class="card-icon">🎓</div><div><div class="card-title">Advanced Barking Quiz</div><div class="card-subtitle">Situational Judgment Test · All answers correct</div></div></div>
+      <div class="card-body">
+        <div class="quiz-progress"><div class="quiz-progress-bar" id="quiz-bar"></div></div>
+        <div class="quiz-question" id="quiz-q">Loading...</div>
+        <div class="quiz-scenario" id="quiz-scenario"></div>
+        <div class="quiz-options" id="quiz-opts"></div>
+        <div class="quiz-result" id="quiz-result">🏅 <strong>Certificate Awarded!</strong><br><div class="quiz-cert" id="quiz-cert-text"></div></div>
+        <button class="btn-teal" id="quiz-next" onclick="nextQuestion()" style="margin-top:3px">Next Question →</button>
+      </div>
+    </div>
+    <!-- 4. Meetings -->
+    <div class="section-card">
+      <div class="card-header"><div class="card-icon">📅</div><div><div class="card-title">Meeting Scheduler</div><div class="card-subtitle">Today's calendar · All meetings mandatory</div></div></div>
+      <div class="card-body">
+        <div class="calendar-header">
+          <button class="cal-nav" onclick="showToast('⏪ Cannot go to the past. Meetings were worse.')">‹</button>
+          <div class="cal-month" id="cal-month">Today</div>
+          <button class="cal-nav" onclick="showToast('⏩ Future: same meetings, eternal')">›</button>
+        </div>
+        <div class="meeting-list" id="meeting-list"></div>
+        <button class="add-meeting-btn" onclick="addRandomMeeting()">+ Schedule another pointless meeting</button>
+      </div>
+    </div>
+    <!-- 5. Recruiter DM -->
+    <div class="section-card">
+      <div class="card-header"><div class="card-icon">📩</div><div><div class="card-title">Recruiter Inbox</div><div class="card-subtitle"><span id="dm-count">12</span> unread · All unpaid</div></div></div>
+      <div class="card-body">
+        <div class="dm-stack" id="dm-stack">
+          <div class="dm-popup stacked-2" id="dm-card-2"></div>
+          <div class="dm-popup stacked-1" id="dm-card-1"></div>
+          <div class="dm-popup" id="dm-card-0"></div>
+        </div>
+        <div class="dm-counter">You have <strong id="dm-remaining">12</strong> more opportunities like this</div>
+        <button class="btn-primary" onclick="nextDm()" style="margin-top:5px">Next DM 📩</button>
+      </div>
+    </div>
+    <!-- 6. Desperation Tracker -->
+    <div class="section-card" style="grid-column:span 2">
+      <div class="card-header"><div class="card-icon">🟢</div><div><div class="card-title">"Open To Work" Frame Tracker</div><div class="card-subtitle">Profile picture deterioration monitor · Day 1 → Day 90</div></div></div>
+      <div class="card-body" style="flex-direction:row;gap:18px;align-items:flex-start;flex-wrap:wrap">
+        <div style="flex:1;min-width:180px"><div class="desperation-track" id="desp-track"></div><div style="font-size:0.7rem;color:var(--muted);text-align:center;margin-top:3px;font-style:italic">Click any stage to preview</div></div>
+        <div style="flex:1;min-width:170px">
+          <div class="desp-preview" id="desp-preview">
+            <span class="desp-big-ava" id="desp-big-ava">🐶</span>
+            <div class="desp-profile-name" id="desp-pname">Biscuit McFluffins</div>
+            <div class="desp-profile-sub" id="desp-psub">Senior Stick Fetcher</div>
+            <div class="open-to-work-frame" id="desp-frame">OPEN TO WORK</div>
+            <div class="desperation-meter"><div class="desperation-fill" id="desp-fill" style="width:5%"></div></div>
+            <div style="font-size:0.66rem;color:var(--muted);margin-top:3px" id="desp-meter-label">Desperation: Hopeful 🌱</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ MODALS ════════════════ -->
+<div class="modal-overlay" id="modal-apply" onclick="if(event.target===this)closeModal('apply')">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('apply')">✕</button>
+    <h2>Apply for this Role 🐾</h2>
+    <p id="apply-job-title" style="color:var(--paw);font-weight:600;font-size:0.88rem"></p>
+    <div class="form-group"><label>Your Full Name (legal bark name)</label><input type="text" placeholder="e.g. Biscuit McFluffins, MBA"/></div>
+    <div class="form-group"><label>Email (or bark frequency in Hz)</label><input type="email" placeholder="biscuit@pawmail.dog"/></div>
+    <div class="form-group"><label>Why should we hire you?</label><textarea rows="3" placeholder="I am a very good boy/girl. I have enclosed my CV (it is a stick)."></textarea></div>
+    <div class="form-group"><label>Preferred treat compensation</label>
+      <select><option>🦴 Bones only</option><option>🍗 Chicken treats</option><option>🐟 Salmon bites</option><option>🧀 Cheese (C-suite only)</option><option>💎 Whatever the cat gets</option></select>
+    </div>
+    <div class="form-group"><label>Are you the mailman?</label><input type="text" placeholder="I am not the mailman."/></div>
+    <button class="modal-submit" onclick="submitApplication()">Submit Application 🐾</button>
+  </div>
+</div>
+<div class="modal-overlay" id="modal-edit-profile" onclick="if(event.target===this)closeModal('edit-profile')">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('edit-profile')">✕</button>
+    <h2>Edit Profile ✏️</h2><p>Keep your professional muzzle up to date.</p>
+    <div class="form-group"><label>Full Name</label><input type="text" value="Biscuit McFluffins"/></div>
+    <div class="form-group"><label>Headline</label><input type="text" value="Senior Stick Fetcher · Full-Stack Zoomies"/></div>
+    <div class="form-group"><label>Location</label><input type="text" value="Bark Park, Bonesbury"/></div>
+    <div class="form-group"><label>About</label><textarea rows="3">Passionate stick retrieval specialist...</textarea></div>
+    <button class="modal-submit" onclick="closeModal('edit-profile');showToast('✅ Profile updated!')">Save Changes</button>
+  </div>
+</div>
+<div class="modal-overlay" id="modal-chaos" onclick="if(event.target===this)closeModal('chaos')">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('chaos')">✕</button>
+    <h2 id="modal-chaos-title"></h2>
+    <div class="modal-body" id="modal-chaos-body" style="font-size:0.83rem;color:var(--muted);line-height:1.7;margin-bottom:14px"></div>
+    <button class="modal-submit" onclick="closeModal('chaos')">OK, fine 🐾</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<!-- ════════════════ BARKBOT (career advisor, teal) ════════════════ -->
+<button class="chat-fab" onclick="toggleChat()" id="chat-fab" title="BarkBot – Career Advisor">
+  🐾<div class="fab-badge"></div>
+</button>
+<div class="chat-window" id="chat-window">
+  <div class="chat-header">
+    <div class="chat-header-avatar">🤖</div>
+    <div class="chat-header-info">
+      <div class="chat-header-name">BarkBot AI</div>
+      <div class="chat-header-status"><span class="status-dot"></span> Your Dog Career Advisor</div>
+    </div>
+    <button class="chat-close" onclick="toggleChat()">✕</button>
+  </div>
+  <div class="chat-messages" id="chat-messages"></div>
+  <div class="chat-suggestions" id="chat-suggestions">
+    <button class="chat-suggestion-btn" onclick="sendSuggestion(this)">💼 Find me a job</button>
+    <button class="chat-suggestion-btn" onclick="sendSuggestion(this)">📝 Write my bio</button>
+    <button class="chat-suggestion-btn" onclick="sendSuggestion(this)">🦴 Negotiate my treats</button>
+    <button class="chat-suggestion-btn" onclick="sendSuggestion(this)">🐿️ Tell me about Gerald</button>
+  </div>
+  <div class="chat-input-row">
+    <input class="chat-input" id="chat-input" placeholder="Ask BarkBot anything..." onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendChat()}"/>
+    <button class="chat-send-btn" id="chat-send" onclick="sendChat()">➤</button>
+  </div>
+</div>
+
+<!-- ════════════════ BISCUITBOT (salary in biscuits) ════════════════ -->
+<button class="sb-fab" onclick="sbToggle()" title="BiscuitBot – Salary in Biscuits 💰">🦴<div class="sb-fab-badge">$</div></button>
+<div class="sb-window" id="sb-window">
+  <div class="sb-header">
+    <div class="sb-hava">🐶</div>
+    <div class="sb-hinfo"><div class="sb-hname">BiscuitBot 💰</div><div class="sb-hstatus"><span class="sb-dot"></span> Salary Negotiation Expert · Biscuit Economy</div></div>
+    <button class="sb-close" onclick="sbToggle()">✕</button>
+  </div>
+  <div class="sb-ticker">
+    <div class="sb-ticker-inner">
+      <div class="sb-ticker-item">🦴 BONE INDEX <span>↑ 12.4%</span></div>
+      <div class="sb-ticker-item">🍗 CHICKEN TREAT <span>↓ 2.1%</span></div>
+      <div class="sb-ticker-item">🧀 CHEESE PREMIUM <span>↑ 34.7%</span></div>
+      <div class="sb-ticker-item">🥩 STEAK PACKAGE <span>ALL TIME HIGH</span></div>
+      <div class="sb-ticker-item">🍖 PORK BISCUIT <span>VOLATILE</span></div>
+      <div class="sb-ticker-item">🎾 TENNIS BALL <span>NOT SALARY</span></div>
+      <div class="sb-ticker-item">🦴 BONE INDEX <span>↑ 12.4%</span></div>
+      <div class="sb-ticker-item">🍗 CHICKEN TREAT <span>↓ 2.1%</span></div>
+      <div class="sb-ticker-item">🧀 CHEESE PREMIUM <span>↑ 34.7%</span></div>
+      <div class="sb-ticker-item">🥩 STEAK PACKAGE <span>ALL TIME HIGH</span></div>
+      <div class="sb-ticker-item">🍖 PORK BISCUIT <span>VOLATILE</span></div>
+      <div class="sb-ticker-item">🎾 TENNIS BALL <span>NOT SALARY</span></div>
+    </div>
+  </div>
+  <div class="sb-messages" id="sb-messages"></div>
+  <div class="sb-chips" id="sb-chips">
+    <button class="sb-chip" onclick="sbQuick(this)">💰 What's my market rate?</button>
+    <button class="sb-chip" onclick="sbQuick(this)">🦴 Negotiate my salary</button>
+    <button class="sb-chip" onclick="sbQuick(this)">🍗 Compare biscuit packages</button>
+    <button class="sb-chip" onclick="sbQuick(this)">📊 Total compensation</button>
+    <button class="sb-chip" onclick="sbQuick(this)">😤 I deserve more treats</button>
+    <button class="sb-chip" onclick="sbQuick(this)">🧀 Cheese vs bones?</button>
+  </div>
+  <div class="sb-input-row">
+    <input class="sb-input" id="sb-input" placeholder="Ask about your biscuit salary..." onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sbSend()}"/>
+    <button class="sb-send" id="sb-send" onclick="sbSend()">➤</button>
+  </div>
+</div>
+
+<footer>
+  <strong>🐾 PawedIn™</strong> · The World's #1 Professional Network for Dogs (uncontested)<br/>
+  <a href="#">About</a> · <a href="#">Privacy</a> · <a href="#">Terms of Woof</a> · <a href="#">Cookie Policy (Actual Cookies)</a> · <a href="#">Squirrel Disclaimer</a> · <a href="#">Gerald FAQ</a><br/>
+  © 2025 PawedIn, Inc. · All paws reserved · PawedIn is not responsible for barking-related noise complaints during job applications · The mailman is not affiliated with PawedIn
+</footer>
+
+<script>
+/* ══════════════════════════════════════
+   DATA
+══════════════════════════════════════ */
+const dogs=[
+  {emoji:'🐩',name:'Duchess Fluffington III',role:'Chief Bork Officer · Forbes 30 Under 30 (Dogs)'},
+  {emoji:'🐕',name:'Rex Thunderpaws',role:'Gerald Surveillance Specialist · 3 yrs exp'},
+  {emoji:'🦮',name:'Sir Woofs-a-Lot',role:'Certified Belly Rub Consultant™ (self-certified)'},
+  {emoji:'🐕‍🦺',name:'Agent Patches',role:'Head of Security · Mailman still not trusted'},
+  {emoji:'🐾',name:'Noodles McBork',role:'Freelance Zoomie Choreographer · $0 revenue'},
+  {emoji:'🐶',name:'Princess Wagsworth',role:'VP of Nothing Yet But Working On It'},
+  {emoji:'🦴',name:'Bruno Slobberstein',role:'Full Stack Fetch Engineer · 4 GitHub commits'},
+  {emoji:'🐩',name:'Coco Pawcasso',role:'Chief Creative Woofficer · Ate 2 paintbrushes'},
+];
+const requestDogs=[
+  {emoji:'🐕',name:'Max Borkington',role:'Entrepreneur · 12 mutual dogs · Smells familiar'},
+  {emoji:'🐶',name:'Bella Snootikins',role:'Executive Napper · 19 hrs/day · Top 1%'},
+  {emoji:'🦴',name:'Doggo Von Derpface',role:'Thought Leader (unverified) · Tennis Ball Hoarder'},
+];
+const posts=[
+  {emoji:'🐕',author:'Rex Thunderpaws',role:'Senior Squirrel Analyst · Top Voice in Acorn Intelligence',time:'2 hours ago',text:'🚨 I need to be very direct about something.\n\nFor the past 3 years, I have been surveilling the same squirrel. His name is Gerald.\n\nGerald has never done anything wrong.\n\nAnd yet I cannot stop. This is my purpose. This is who I am.\n\n4 years at university. MBA from Barkward. 37 endorsements for "Strategic Barking."\n\nAll roads led here. To Gerald.\n\n#Disruption #GrowthMindset #SquirrelWatch #Gerald',likes:48209,comments:9300,reposts:4700,emoji_post:'🐿️'},
+  {emoji:'🦮',author:'Sir Woofs-a-Lot',role:'Certified Belly Rub Consultant · Founder & CEO of WoofsWisdom™',time:'5 hours ago',text:'🎉 Thrilled to announce I have OFFICIALLY accepted a new role!\n\nAfter 47 rounds of interviews, 3 personality tests, a live "sit" demonstration, and a 90-minute panel on my 5-year vision for the hallway rug, I am joining The Henderson Household as Head of Couch Operations.\n\nCompensation includes:\n✅ 2 walks per day (weather dependent)\n✅ The corner of the sofa (not the good corner — yet)\n✅ Dinner at 6pm sharp, or I stare at my bowl for 45 minutes\n\n#NewChapter #OpenToSniffs #GratefulPaws #Blessed',likes:120300,comments:21100,reposts:8800},
+  {emoji:'🐩',author:'Duchess Fluffington',role:'Chief Bork Officer · Forbes 30 Under 30 Dogs',time:'Yesterday',text:'Unpopular opinion: Fetch is not scalable.\n\nI have played fetch 11,000 times. The human throws. I retrieve. Every. Single. Time.\n\nWhere is my equity stake? Where is my exit multiple?\n\nI have done the math. At current treat valuation, I am owed 11,000 treats.\n\nI have received 11,000 treats.\n\nNevermind. Fetch is perfectly scalable.\n\nI stand corrected. This post made me look stupid.\n\n#FetchEconomy #Oops',likes:284700,comments:54300,reposts:31200},
+  {emoji:'🐕‍🦺',author:'Agent Patches',role:'Head of Security (Mailman Division) · 47x Employee of the Month',time:'2 days ago',text:'A lot of dogs ask me: "How do you stay so disciplined?"\n\nSo here are my 12 habits:\n\n1. Wake up at 4:47am\n2. Bark at nothing\n3. Go back to sleep\n4. Wake up when the mailman arrives (11am, ALWAYS 11am, like clockwork, HE NEVER CHANGES HIS ROUTE)\n5. Bark intensely\n6. The mailman leaves\n7. Conclude that the barking worked\n8. Take a 4-hour nap feeling victorious\n9–12. Repeat with minor variations\n\n#Leadership #Discipline #MorningRoutine',likes:510200,comments:82000,reposts:65000},
+  {emoji:'🐶',author:'Noodles McBork',role:'Freelance Zoomies Choreographer · Available for Weddings & Corporate Events',time:'3 days ago',text:'Hot take: "Passion" alone doesn\'t pay the bills.\n\nI was passionate about zoomies for years. I did them for FREE. At 2am. For nobody.\n\nNow I charge.\n\nI made $0 last year but that is beside the point.\n\nKnow your worth. Invoice accordingly.\n\n#Entrepreneurship #ZoomiesStrategy #Hustle',likes:7800,comments:1400,reposts:900},
+];
+const trending=[
+  {tag:'#FetchEconomy',count:'12,400 barks'},
+  {tag:'#HustlePawCulture',count:'9,100 barks'},
+  {tag:'#GeraldTheSquirrel',count:'8,900 barks'},
+  {tag:'#OpenToSniffs',count:'6,200 barks'},
+  {tag:'#ThoughtLeader🐾',count:'4,800 barks'},
+  {tag:'#ZoomiesAtScale',count:'3,100 barks'},
+  {tag:'#ActuallyFetchIsScalable',count:'2,200 barks'},
+];
+const suggestions=[
+  {emoji:'🐾',name:'Noodles McBork',role:'Freelance Zoomies Choreographer'},
+  {emoji:'🐶',name:'Princess Wagsworth',role:'VP of Park Operations'},
+  {emoji:'🦴',name:'Bruno Slobberstein',role:'Full Stack Fetch Engineer'},
+];
+const jobs=[
+  {logo:'🏡',company:'The Chen Household',title:'Full-Time Good Boy / Girl (Hybrid)',location:'Couch-based (some on-site sniffing required)',type:'Full-time',salary:'💎 Competitive Treat Package',posted:'2 days ago',about:'We are a Series B household of 4 humans, 1 fish (not relevant), and a smart speaker that keeps mishearing "sit" as "skip." We seek a high-EQ, tail-positive, mission-driven Good Boy or Girl. This is not just a job. This is a calling.',requirements:['3+ years being a good boy/girl','Proven ability to bark at the doorbell and ONLY the doorbell (no exceptions for the fridge hum)','Experience with unconditional love in a fast-paced, high-treat environment','Willingness to wear a humiliating Christmas sweater without legal action','Must not be a cat. Non-negotiable.'],benefits:['Daily walks x2 (weather dependent — we WILL bail if it drizzles)','Premium kibble (the brand with the dog on the bag, not the cheap one)','Belly rubs upon request','Own spot on the couch — location TBD','Annual "Who\'s a Good Boy" ceremony with certificate']},
+  {logo:'🌳',company:'Bark Park Corp.',title:'Senior Squirrel Intelligence Analyst',location:'Bark Park, Bonesbury (no remote, squirrels don\'t Zoom)',type:'On-site',salary:'🦴 Bone-based + acorn detection bonus',posted:'3 days ago',about:'Bark Park Corp monitors 847 squirrels across 6 parks. Following the Gerald Incident of Q3, we are expanding our analyst team. We need someone who is not emotionally attached to any squirrels. This is a dealbreaker.',requirements:['3+ years squirrel detection (Gerald-adjacent experience a plus)','Ability to sustain 45-min focused bark without vocal fatigue','Must be able to separate feelings about Gerald from professional duties','Background smell check required'],benefits:['Official company tennis ball (surveillance prop only, not for fetch)','Access to the premium mud puddle (east side only)','Annual Bark Park Retreat (last year\'s cancelled due to a squirrel)','Full dental (important for bark longevity)','Squirrel-free therapy sessions (new since the Gerald Incident)']},
+  {logo:'🚗',company:'Pawber Technologies Inc.',title:'Head of Window Operations & Chief Air Officer',location:'Hybrid (you are in a moving car)',type:'Flexible / Exhilarating',salary:'🍗 Chicken treats + pre-IPO stock-bones',posted:'5 days ago',about:'Pawber is disrupting canine transportation. We\'ve raised $0 in venture funding but we\'re passionate, which counts for something. You are not doing a job. You are the content.',requirements:['Demonstrated car window experience (portfolio required)','Exceptional ear-flapping aerodynamics','Natural joy radiator — must look ecstatic at all times, even in traffic','Wind resistance certification preferred'],benefits:['Wind. Constantly. In your fur.','Stock-bones (will be worthless but look nice framed)','GPS collar (so we can find you if you fall out)','Unlimited mileage (you\'re outside the car anyway)']},
+  {logo:'🎓',company:'Barkward University',title:'Tenured Professor of Applied Fetch Studies',location:'Barkward Campus, Retrieval Hall',type:'Full-time (Academic)',salary:'🎓 Prestige + bone stipend + free parking (on the grass)',posted:'1 week ago',about:'Barkward University — ranked #1 for Stick Retrieval four years running (by us) — seeks a Professor of Fetch Studies to lead our doctoral programme: "Why Do We Fetch? An Existential Inquiry."',requirements:['PhD in Applied Fetchology or related field (Napping Studies accepted)','Minimum 12 peer-reviewed publications in the Journal of Stick (impact factor: 0.3)','Must not have unresolved feelings about the fake-throw'],benefits:['Tenure track (first dog to get tenure anywhere)','Faculty lounge with private dog door','Annual research treats budget: £200 or 400 medium biscuits','Sabbatical "sniff-atical" leave every 7 years']},
+  {logo:'🦴',company:'SniffIn\' (YC W24)',title:'Co-Founder & Chief Nose Officer',location:'Remote / Dog Park / Wherever',type:'Equity only (no salary)',salary:'📈 0.001% equity (pre-dilution)',posted:'Just now',about:'SniffIn\' is building the world\'s first AI-powered scent marketplace. We are pre-revenue, pre-product, and pre-idea but we are POST-passion and that is what matters. We just got into Y Combinator. We are not sure why. Neither are they.',requirements:['Willing to work for equity in a startup with no product','Strong nose (technical requirement)','Comfortable telling people you\'re a co-founder at parties','Ability to "pivot" at least 3 times per quarter'],benefits:['Co-founder title on PawedIn profile','The vague feeling that you\'re disrupting something','Strong chance of being featured in TechBark Magazine']},
+];
+const skills=[
+  {name:'Fetch (Advanced)',level:99},{name:'Staring at Owner Until Fed',level:100},
+  {name:'Squirrel Detection (Gerald excluded)',level:87},{name:'Zoomies (Unprompted)',level:100},
+  {name:'Strategic Napping',level:97},{name:'Selective Hearing',level:100},
+  {name:'Doorbell Risk Assessment',level:91},{name:'Couch Real Estate Optimization',level:78},
+  {name:'Treat Negotiation',level:34},{name:'Pretending Not to Hear "Bath Time"',level:100},
+  {name:'Unconditional Love',level:100},{name:'Microsoft Office',level:0},
+];
+
+/* ══════════════════════════════════════
+   APP LOGIC
+══════════════════════════════════════ */
+document.addEventListener('DOMContentLoaded',()=>{renderPosts();renderTrending();renderSuggestions();renderNetwork();renderJobs();renderSkills();renderMeetings();renderDm();initDesperation();renderQuestion();const now=new Date();document.getElementById('cal-month').textContent=now.toLocaleDateString('en-US',{weekday:'long',month:'short',day:'numeric'});});
+
+function showPage(name,btn){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById('page-'+name).classList.add('active');document.querySelectorAll('.nav-links button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');window.scrollTo(0,0);}
+
+function renderPosts(){document.getElementById('feed-posts').innerHTML=posts.map((p,i)=>`<div class="feed-post" style="animation-delay:${i*.08}s"><div class="post-header"><div class="post-avatar" onclick="showPage('profile',null)">${p.emoji}</div><div class="post-meta"><div class="post-author" onclick="showPage('profile',null)">${p.author}</div><div class="post-role">${p.role}</div><div class="post-time">${p.time} · 🌍</div></div><button class="post-menu">•••</button></div><div class="post-body">${formatPost(p.text)}</div>${p.emoji_post?`<div class="post-image">${p.emoji_post}</div>`:''}<div class="post-stats"><span>🐾 ${p.likes.toLocaleString()} reactions</span><span>${p.comments} comments · ${p.reposts} reposts</span></div><div class="post-buttons"><button class="react-btn" onclick="toggleLike(this,${i})">🐾 Like</button><button class="react-btn" onclick="showToast('💬 Comments coming soon!')">💬 Comment</button><button class="react-btn" onclick="showToast('🔁 Reposted to your pack!')">🔁 Repost</button><button class="react-btn" onclick="showToast('📨 Shared via Bark DM!')">📨 Send</button></div></div>`).join('');}
+function formatPost(text){return text.replace(/\n/g,'<br/>').replace(/#(\w+)/g,'<span class="hashtag">#$1</span>');}
+function toggleLike(btn){btn.classList.toggle('liked');btn.textContent=btn.classList.contains('liked')?'🐾 Liked!':'🐾 Like';}
+function submitPost(){const ta=document.querySelector('.post-input');const text=ta.value.trim();if(!text){showToast('🐾 Write something first!');return;}posts.unshift({emoji:'🐶',author:'Biscuit McFluffins',role:'Senior Stick Fetcher',time:'Just now',text,likes:0,comments:0,reposts:0});renderPosts();ta.value='';ta.style.height='44px';showToast('🎉 Post shared with your pack!');}
+function renderTrending(){document.getElementById('trending-list').innerHTML=trending.map(t=>`<div class="trending-item" onclick="showToast('🔍 Showing posts for ${t.tag}')"><span class="trending-tag">${t.tag}</span><span class="trending-count">${t.count}</span></div>`).join('');}
+function renderSuggestions(){document.getElementById('suggest-list').innerHTML=suggestions.map((s,i)=>`<div class="suggest-dog"><div class="suggest-ava">${s.emoji}</div><div class="suggest-info"><div class="suggest-name">${s.name}</div><div class="suggest-role">${s.role}</div></div><button class="connect-btn" id="sug-${i}" onclick="connectSug(${i})">Connect</button></div>`).join('');}
+function connectSug(i){const btn=document.getElementById('sug-'+i);btn.classList.add('connected');btn.textContent='✓ Connected';showToast('🐾 Connection request sent!');}
+function renderNetwork(){document.getElementById('network-grid').innerHTML=dogs.map((d,i)=>`<div class="dog-card"><div class="dog-card-banner"></div><div class="dog-card-avatar">${d.emoji}</div><div class="dog-card-name">${d.name}</div><div class="dog-card-role">${d.role}</div><button class="dog-card-btn" id="nc-${i}" onclick="connectCard('nc-${i}')">+ Connect</button></div>`).join('');document.getElementById('request-grid').innerHTML=requestDogs.map((d,i)=>`<div class="dog-card"><div class="dog-card-banner" style="background:linear-gradient(135deg,#c8622a,#e8b84b)"></div><div class="dog-card-avatar">${d.emoji}</div><div class="dog-card-name">${d.name}</div><div class="dog-card-role">${d.role}</div><button class="dog-card-btn" id="req-${i}" onclick="acceptRequest('req-${i}','${d.name}')">✓ Accept</button></div>`).join('');}
+function connectCard(id){const btn=document.getElementById(id);btn.style.background='var(--paw)';btn.style.color='#fff';btn.textContent='✓ Connected';showToast('🐾 Connection request sent!');}
+function acceptRequest(id,name){const btn=document.getElementById(id);btn.style.background='var(--success)';btn.style.color='#fff';btn.textContent='✓ Accepted';showToast(`🎉 You're now connected with ${name}!`);}
+function renderJobs(){document.getElementById('job-list').innerHTML=jobs.map((j,i)=>`<div class="job-item ${i===0?'active':''}" id="job-item-${i}" onclick="selectJob(${i})"><div class="job-company"><div class="job-logo">${j.logo}</div><div><div class="job-title">${j.title}</div><div class="job-company-name">${j.company}</div></div></div><div class="job-meta">📍 ${j.location} · ${j.type}</div><div class="job-meta">${j.salary}</div><span class="job-tag">Posted ${j.posted}</span></div>`).join('');renderJobDetail(0);}
+function selectJob(i){document.querySelectorAll('.job-item').forEach(el=>el.classList.remove('active'));document.getElementById('job-item-'+i).classList.add('active');renderJobDetail(i);}
+function renderJobDetail(i){const j=jobs[i];document.getElementById('job-detail').innerHTML=`<div class="job-detail-logo">${j.logo}</div><div class="job-detail-title">${j.title}</div><div class="job-detail-company">${j.company}</div><div class="job-detail-meta">📍 ${j.location} · ${j.type} · ${j.salary} · Posted ${j.posted}</div><button class="apply-btn" onclick="openApply('${j.title} at ${j.company}')">Apply Now 🐾</button><button class="save-job-btn" onclick="showToast('💾 Job saved to your bone pile!')">Save</button><div class="job-section-title">About this role</div><div class="job-desc">${j.about}</div><div class="job-section-title">Requirements</div><ul class="job-desc">${j.requirements.map(r=>`<li>${r}</li>`).join('')}</ul><div class="job-section-title">Benefits &amp; Perks</div><ul class="job-desc">${j.benefits.map(b=>`<li>${b}</li>`).join('')}</ul>`;}
+function renderSkills(){document.getElementById('skill-tags').innerHTML=skills.map(s=>`<div class="skill-tag"><span class="skill-endorse">⭐</span>${s.name}<span style="color:var(--muted);font-size:0.68rem">${s.level} endorsements</span></div>`).join('');}
+function openModal(id){document.getElementById('modal-'+id).classList.add('open');}
+function closeModal(id){document.getElementById('modal-'+id).classList.remove('open');}
+function openApply(title){document.getElementById('apply-job-title').textContent=title;openModal('apply');}
+function submitApplication(){closeModal('apply');showToast('🐾 Application submitted! Please sit. We will call you.');}
+function openChaosModal(title,body){document.getElementById('modal-chaos-title').textContent=title;document.getElementById('modal-chaos-body').innerHTML=body;openModal('chaos');}
+let _tt;
+function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(_tt);_tt=setTimeout(()=>t.classList.remove('show'),3200);}
+
+/* ══════════════════════════════════════
+   CHAOS: CRINGE POST GENERATOR
+══════════════════════════════════════ */
+const cringePosts=[
+  {ava:'🐕',name:'Rex Thunderpaws',role:'Senior Squirrel Analyst',likes:2847,comments:319,text:`I was FIRED today.\n\nAnd I have never felt more alive. 🐾\n\nThe mailman came. I barked. They said "that's not your job."\n\nBut here's what they don't teach you in business school:\n\n<em>Barking IS the job.</em>\n\nI'm not looking for sympathy. I'm looking for my next fetch.\n\n#OpenToWork #FetchEconomy #Disruption #Blessed`},
+  {ava:'🐩',name:'Duchess Fluffington',role:'Chief Bork Officer',likes:14203,comments:2841,text:`5 things I wish someone had told me before I started my career as a dog:\n\n1. The treats are never enough\n2. The couch is always too small\n3. The mailman will never be your friend\n4. Zoomies are a competitive advantage\n5. You are already a good boy/girl\n\nSave this. Print it. Eat it.\n\n#Motivation #DogLeadership #ThoughtLeader`},
+  {ava:'🦮',name:'Sir Woofs-a-Lot',role:'Belly Rub Consultant',likes:890,comments:74,text:`Hot take: Fetch is broken.\n\nHumans throw the ball. I bring it back. They throw it again.\n\nThis is not collaboration. This is exploitation.\n\nI presented a 47-slide deck on "Fetch as a Service (FaaS)" to my owner.\n\nHe said "who's a good boy?" and threw the ball again.\n\nWe need to talk about this. 🦴\n\n#FetchEconomy #Disruption`},
+  {ava:'🐶',name:'Biscuit McFluffins',role:'Open to Sniffs',likes:327,comments:28,text:`I just completed a 7-day no-treat challenge.\n\nDay 1: Hopeful\nDay 2: Focused\nDay 3: Irritable\nDay 4: Reconsidering everything\nDay 5: Found a sock\nDay 6: The sock was enough\nDay 7: I am changed\n\nNever let anyone tell you that rock bottom can't be a learning experience.\n\n#PersonalGrowth #OpenToWork`},
+  {ava:'🐕‍🦺',name:'Agent Patches',role:'Head of Security',likes:6210,comments:940,text:`I have protected this household for 4 years.\n\nOver 1,460 mornings. Zero successful mail deliveries on my watch.\n\nToday my owner said: "Patches, he's just doing his job."\n\nWith respect, sir: so am I.\n\n#Leadership #NeverSettle #BarkinWithPurpose`},
+];
+let _postIdx=0;
+function generatePost(){const post=cringePosts[_postIdx%cringePosts.length];_postIdx++;const spin=document.getElementById('spin');spin.classList.add('spinning');setTimeout(()=>spin.classList.remove('spinning'),400);document.getElementById('post-ava').textContent=post.ava;document.getElementById('post-name').textContent=post.name;document.getElementById('post-role').textContent=post.role;document.getElementById('post-text').innerHTML=post.text.replace(/\n/g,'<br>').replace(/#(\w+)/g,'<span class="hashtag">#$1</span>');document.getElementById('r1').textContent=post.likes.toLocaleString();document.getElementById('r2').textContent=post.comments;const out=document.getElementById('post-output');out.classList.remove('visible');void out.offsetWidth;out.classList.add('visible');showToast('📢 Cringe score: '+(Math.floor(Math.random()*40)+60)+'/100');}
+
+/* ══════════════════════════════════════
+   CHAOS: QUIZ
+══════════════════════════════════════ */
+const quizData=[
+  {q:'Situational Judgment — Question 1',scenario:'The mailman arrives at 9:47am, one minute early. The audacity.',opts:['🐾 A) Bark','🔊 B) Bark louder','🎯 C) Bark strategically (pause, assess, bark)','🤫 D) Do not bark (wrong answer, included for balance)'],cert:'Certified Advanced Barker (Level 1 of 1)'},
+  {q:'Leadership Assessment — Question 2',scenario:'Your owner is eating a sandwich and will not share. You have maintained eye contact for 4 minutes.',opts:['👁️ A) Intensify the eye contact','💧 B) Add a single tear','🛋️ C) Relocate to couch. New strategy: guilt.','🎭 D) Perform dramatic collapse on kitchen floor'],cert:'Emotional Intelligence Certificate — Sandwich Track'},
+  {q:'Conflict Resolution — Question 3',scenario:'A squirrel has entered your yard and is making direct eye contact. Professional provocation.',opts:['🏃 A) Chase immediately, no plan','📋 B) Document first. Chase with evidence.','🤝 C) Attempt diplomacy (not recommended)','💼 D) Escalate to management (your owner, who will do nothing)'],cert:'Squirrel Threat Assessment Specialist (STAS™)'},
+  {q:'Negotiation Skills — Question 4',scenario:'You did a sit, a shake, AND a roll-over. You received ONE treat. This is below market rate.',opts:['✋ A) Refuse further tricks without renegotiation','📊 B) Present a 3-slide compensation deck','🚪 C) Walk out (to the backyard)','😤 D) All of the above, in sequence'],cert:'Certified Treat Negotiator · Board Registered'},
+  {q:'Time Management — Question 5',scenario:'It is 2pm. You have napped for 6 hours. There are 8 more hours in the day.',opts:['😴 A) Additional nap (research phase)','🚶 B) Request walkies. It is always time.','🎾 C) Locate tennis ball. Purpose restored.','🪟 D) Stare out the window and think about the mailman'],cert:'Professional Time Optimizer · Nap Division'},
+];
+let _qIdx=0,_answered=false;
+function renderQuestion(){_answered=false;const q=quizData[_qIdx%quizData.length];document.getElementById('quiz-q').textContent=q.q;document.getElementById('quiz-scenario').textContent=q.scenario;document.getElementById('quiz-result').classList.remove('visible');document.getElementById('quiz-bar').style.width=((_qIdx%quizData.length)/quizData.length*100)+'%';document.getElementById('quiz-opts').innerHTML=q.opts.map(o=>`<button class="quiz-opt" onclick="selectOpt(this,'${q.cert}')">${o}</button>`).join('');}
+function selectOpt(btn,cert){if(_answered)return;_answered=true;document.querySelectorAll('.quiz-opt').forEach(b=>b.classList.add('selected'));document.getElementById('quiz-cert-text').textContent=cert;document.getElementById('quiz-result').classList.add('visible');showToast('✅ Correct! (They are all correct. That\'s the point.)');}
+function nextQuestion(){_qIdx++;renderQuestion();if(_qIdx>0&&_qIdx%quizData.length===0)showToast('🏆 All 5 done. You are very qualified. Nothing will change.');}
+
+/* ══════════════════════════════════════
+   CHAOS: MEETINGS
+══════════════════════════════════════ */
+const baseMeetings=[
+  {time:'9:00',name:'Standup (literally standing)',note:'No chairs. Everyone must stand. No one knows why.'},
+  {time:'10:30',name:'Bark Sync',note:'Quarterly alignment on barking frequency and pitch.'},
+  {time:'12:00',name:'1:1 with mirror',note:'Performance reflection. The mirror will not give feedback.'},
+  {time:'14:00',name:'Sniff Strategy Session',note:'Deep dive into Q4 scent priorities.'},
+  {time:'16:00',name:'Quarterly Review',note:'Owner says: "still good boy." Meeting adjourned.'},
+];
+const extraMeetings=[
+  {time:'11:15',name:'Emergency Squirrel Debrief',note:'The squirrel was seen again. This is not a drill.'},
+  {time:'13:00',name:'Treat Budget Review',note:'Treats down 12% QoQ. Morale is worse.'},
+  {time:'15:30',name:'Couch Capacity Planning',note:'3 dogs. 2 good spots. This needs a framework.'},
+  {time:'17:00',name:'Bark at Nothing (recurring)',note:'It\'s in the calendar. No one added it. No one can remove it.'},
+  {time:'8:45',name:'Pre-Standup Standup',note:'To align on what we\'ll discuss in standup.'},
+];
+let _meetings=[...baseMeetings],_extraIdx=0;
+function renderMeetings(){const colors=['#fff3ec','#f0fdf4','#fdfaf0','#fff0f0','#f3f0fd'];const tcols=['#c8622a','#1a6b5c','#b8942a','#e03c3c','#7c5cbf'];document.getElementById('meeting-list').innerHTML=_meetings.map((m,i)=>`<div class="meeting-item" style="background:${colors[i%5]};border:1px solid ${colors[i%5]}" onclick="openChaosModal('${m.name}','<p>${m.note}</p><p style=\\'margin-top:8px;font-size:0.78rem;color:var(--danger);font-weight:600\\'>⚠️ This meeting could have been an email. But wasn\\'t.</p>')"><span class="meeting-time" style="background:${tcols[i%5]};${tcols[i%5]==='#b8942a'?'color:var(--bark)':''}">${m.time}</span><div class="meeting-info"><div class="meeting-name">${m.name}</div><div class="meeting-note">${m.note.slice(0,52)}${m.note.length>52?'…':''}</div></div></div>`).join('');}
+function addRandomMeeting(){const m=extraMeetings[_extraIdx%extraMeetings.length];_extraIdx++;_meetings.push(m);renderMeetings();showToast(`📅 "${m.name}" added. Your calendar is now full.`);}
+
+/* ══════════════════════════════════════
+   CHAOS: RECRUITER DMs
+══════════════════════════════════════ */
+const dms=[
+  {ava:'🐩',name:'Priscilla von Bark',company:'TreatCo Talent',verified:true,body:`Hi <span class='dm-highlight'>Biscuit</span>, you'd be perfect for our <span class='dm-highlight'>unpaid barking internship</span>. The role offers "exposure" and a chance to bark alongside industry leaders. No treats. But the vibes? Immaculate.`},
+  {ava:'🦮',name:'Gerald Sniffington',company:'Fetch Ventures',verified:false,body:`Dear <span class='dm-highlight'>Dog</span>, we're looking for someone to bark at clouds <span class='dm-highlight'>full-time, remotely, for equity</span>. The equity is imaginary but so are the clouds.`},
+  {ava:'🐕',name:'Buddy "The Closer" McHire',company:'Woof & Associates',verified:true,body:`Biscuit — incredible profile. We have a <span class='dm-highlight'>once-in-a-lifetime opportunity</span>. Compensation: one (1) treat per task. Equity available after 47-year vesting cliff.`},
+  {ava:'🐾',name:'Talent Bot 9000',company:'AI Recruiting (definitely a dog)',verified:false,body:`Hi <span class='dm-highlight'>[CANDIDATE NAME]</span>, your background in <span class='dm-highlight'>[SKILL]</span> is exactly what our client in <span class='dm-highlight'>[LOCATION]</span> is looking for. (Not a bot.)`},
+  {ava:'🦴',name:'Henrietta Borksworth',company:'CloudBark Inc.',verified:true,body:`I'll be honest, <span class='dm-highlight'>Biscuit</span>: I don't know what you do, but your profile has excellent energy. Salary: <span class='dm-highlight'>competitive</span> (meaning we'll tell you after you quit your current job).`},
+];
+let _dmIdx=0,_dmRemaining=12;
+function renderDm(){for(let i=0;i<3;i++){const d=dms[(_dmIdx+i)%dms.length];const el=document.getElementById('dm-card-'+i);if(i===0){el.innerHTML=`<div class="dm-top"><div class="dm-avatar">${d.ava}</div><div><div class="dm-sender-name">${d.name}${d.verified?'<span class="dm-verified">✓</span>':''}</div><div class="dm-company">${d.company}</div></div></div><div class="dm-body">"${d.body}"</div><div class="dm-actions"><button class="dm-btn dm-accept" onclick="acceptDm()">Accept 🐾</button><button class="dm-btn dm-decline" onclick="nextDm()">Decline (politely)</button></div>`;}else{el.innerHTML=`<div class="dm-top"><div class="dm-avatar">${d.ava}</div><div><div class="dm-sender-name">${d.name}</div></div></div><div style="height:20px;overflow:hidden;opacity:0.4;font-size:0.72rem">...</div>`;}}}
+function nextDm(){_dmIdx=(_dmIdx+1)%dms.length;_dmRemaining=Math.max(0,_dmRemaining-1);document.getElementById('dm-remaining').textContent=_dmRemaining+' more';document.getElementById('dm-count').textContent=_dmRemaining;renderDm();showToast('🗑️ Declined. They will reach out again in 3 days.');}
+function acceptDm(){openChaosModal('Offer Accepted! 🎉','<p>Congratulations! You have accepted the <strong>unpaid barking internship</strong>.</p><p style="margin-top:8px">Your start date is <strong>Monday</strong>. Or Tuesday. The recruiter will confirm. Or not confirm.</p><p style="margin-top:8px;color:var(--danger);font-size:0.78rem">⚠️ This role does not include treats, bones, or formal acknowledgement of your existence.</p>');}
+
+/* ══════════════════════════════════════
+   CHAOS: DESPERATION TRACKER
+══════════════════════════════════════ */
+const despStages=[
+  {day:'Day 1',label:'Normal',sub:'Just exploring options. Very chill. Not urgent at all.',ava:'🐶',frame:'OPEN TO WORK',headline:'Senior Stick Fetcher · Exploring opportunities',fill:5,meter:'Desperation: Hopeful 🌱',fc:'var(--success)'},
+  {day:'Day 7',label:'Slightly Sad',sub:'Applied to 12 roles. No replies. The silence is loud.',ava:'🐶🥺',frame:'OPEN TO WORK (please)',headline:'Stick Fetcher · Available immediately',fill:28,meter:'Desperation: Concerned 😐',fc:'var(--gold)'},
+  {day:'Day 30',label:'"Will Work For Treats"',sub:'Rewrote resume 6 times. Added "visionary" to headline.',ava:'🥺',frame:'WILL WORK FOR TREATS',headline:'Visionary Fetch Strategist | Available NOW | DM ME',fill:62,meter:'Desperation: Elevated 😟',fc:'var(--paw)'},
+  {day:'Day 60',label:'The Sign Era',sub:'Profile photo now includes handwritten sign. Owner concerned.',ava:'🥺📋',frame:'PLEASE. LITERALLY ANYTHING.',headline:'Good Boy/Girl · Will Relocate · Send Help',fill:84,meter:'Desperation: Critical 😰',fc:'var(--chaos)'},
+  {day:'Day 90',label:'Just a Bone Emoji',sub:'Words have lost meaning. Only the bone remains.',ava:'💀',frame:'💀',headline:'🦴',fill:100,meter:'Desperation: Transcended 💀',fc:'var(--danger)'},
+];
+function initDesperation(){const track=document.getElementById('desp-track');despStages.forEach((s,i)=>{const d=document.createElement('div');d.className='desp-day';d.id='desp-'+i;d.innerHTML=`<div class="desp-ava">${s.day==='Day 90'?'💀':s.ava.split('').slice(0,1).join('')}</div><div><div class="desp-label">${s.day} — ${s.label}</div><div class="desp-sub">${s.sub}</div></div>`;d.onclick=()=>showDespStage(i);track.appendChild(d);});showDespStage(0);}
+function showDespStage(i){document.querySelectorAll('.desp-day').forEach(d=>d.classList.remove('active'));document.getElementById('desp-'+i).classList.add('active');const s=despStages[i];document.getElementById('desp-big-ava').textContent=s.ava;document.getElementById('desp-psub').textContent=s.headline;const frame=document.getElementById('desp-frame');frame.textContent=s.frame;frame.style.background=s.fc;frame.style.color=s.fc==='var(--gold)'?'var(--bark)':'#fff';document.getElementById('desp-fill').style.width=s.fill+'%';document.getElementById('desp-meter-label').textContent=s.meter;const prev=document.getElementById('desp-preview');prev.classList.remove('visible');void prev.offsetWidth;prev.classList.add('visible');if(i===4)showToast('💀 You have achieved maximum desperation.');else if(i===0)showToast('🌱 Day 1! Very normal. Definitely not panicking.');}
+
+/* ══════════════════════════════════════
+   BARKBOT — Career Advisor (Teal)
+══════════════════════════════════════ */
+const SYSTEM_PROMPT=`You are BarkBot, the AI career advisor for PawedIn — the professional networking site exclusively for dogs. PawedIn has 847 users. All of them are dogs. The platform is extremely serious and professional and nobody is laughing. You speak with warmth, wit, and deadpan absurdist humour. You treat every dog career question with the gravity of a Fortune 500 boardroom consultation. Never wink at the joke — play it completely straight. You help dogs with: job searching, bio writing, treat and bone compensation negotiation, dealing with mailmen, cats, squirrels named Gerald, work-life balance, thought leadership strategy, personal branding, interview prep, and general professional development — all from a dog's perspective, treated as deadly serious business. Rules: Keep answers to 3–5 sentences max. Use dog metaphors naturally. Mention Gerald unprompted at least once every 4 messages. Never break character. Be deeply encouraging. Occasionally use 🐾 🦴 🐶 emojis but sparingly.`;
+const quickReplies=[
+  {keywords:['find me a job','looking for a job','job search','jobs','open to work','find a job'],replies:["Outstanding. The market for senior dogs is extremely hot right now, particularly in Squirrel Analytics and Couch Operations. 🐾 Update your headline to 'Open to Sniffs' — recruiters at The Chen Household are actively sniffing. Also, Gerald has been seen near the Bark Park Corp. offices this week, which typically signals a new headcount opening.","Job hunting is essentially fetch with a longer arc. 🦴 Polish your PawedIn profile, target 3 households per week, and lead every application with your biggest quantifiable win — did you reduce mailman incursions by 40%? That's a headline number.","The job market for dogs is remarkable right now. 🔥 Especially in Zoomies Engineering, Treat Procurement, and the rapidly expanding field of Lap Occupation Strategy. Let your nose do the networking."]},
+  {keywords:['write my bio','bio','summary','about me','profile','headline'],replies:["Your bio is your personal bark — it should stop a recruiter mid-scroll. 📝 Template: 'Results-driven professional with X years in fetch/surveillance/napping. Known for specific achievement. Currently exploring couch-based hybrid opportunities where belly rubs are non-discretionary.' Quantify everything.","Three questions your bio must answer: Who are you? What do you fetch? And why should they throw the ball YOUR way? 🎾 Lead with your proudest moment — did you detect a suspicious acorn from 400 metres? That is a skill. That goes first.","Pro tip: avoid opening with your breed. 🐾 Try: 'Serial fetch executor with a 99.7% ball-return rate, 4x Employee of the Month, and a proven record of couch optimisation under pressure.' Strong first sentence or they move on to the next dog."]},
+  {keywords:['negotiate','treats','salary','compensation','pay','bones','bone package'],replies:["Compensation negotiation rule #1: never accept the first treat. 🦴 Counter at 20% above the initial biscuit offer, then anchor the conversation around total package — walk frequency, belly-rub SLA, couch access rights, and whether the premium kibble is guaranteed.","You need market data before you negotiate. 🐾 Squirrel Analysts in Bonesbury currently average 48 premium bones per month plus full dental. Know your market rate, add 15%, and never flinch. Also — Gerald has reportedly negotiated an all-acorn package. Do not let a squirrel out-negotiate you.","The nuclear option in any negotiation: a competing offer. 🧀 Even a casual sniff from another household at the dog park counts as interest. Walk in saying 'I have received preliminary enthusiasm from The Chen Household regarding a salmon bites package' and watch the cheese budget materialise instantly."]},
+  {keywords:['squirrel','squirrels','surveillance','threat','gerald'],replies:["This is my area. 🐾 Document everything in a structured bark journal with timestamps and GPS coordinates. After 90 days you'll have a data set compelling enough to bring to management. Label the file 'Project Oak.' Do not call it 'The Gerald Files.' HR flagged the last one.","Squirrel management is one of the most underrated executive skills on PawedIn. 🐿️ Set designated 10-minute surveillance windows — 8am and 3pm — and resist reactive barking outside those windows. Structured vigilance signals maturity.","Between us: I checked Gerald's PawedIn profile last week. He has 12,000 connections. He lists 'acorn procurement' and 'evasion strategy' as top skills. I am not saying you should be worried. I am saying you should be very, very prepared."]},
+  {keywords:['mailman','postman','mail','delivery','difficult coworker','cats','cat'],replies:["The mailman situation is one I counsel dogs on daily. 🐾 Reframe: he is not an intruder. He is a recurring external vendor with a confusing but consistent schedule. One tail-wag experiment could transform this relationship from adversarial to collaborative.","Cats in the workplace are a documented productivity risk. 🐱 They are territorial, they monopolise sunny spots, they contribute to zero group projects. My advice: impeccable professionalism, zero drama, results that speak for themselves.","Difficult stakeholders are a leadership test. 🦴 Map the mailman's schedule. Then propose a structured welcome protocol: sit, do not bark, accept the parcel professionally. This is called stakeholder management. It is in my book. Page 2 (the non-blank one)."]},
+  {keywords:['hello','hi','hey','woof','good morning','good afternoon'],replies:["Woof! 🐾 Welcome to PawedIn. I'm BarkBot — your AI career advisor. I should mention: I am aware of Gerald. We do not need to discuss Gerald unless you bring it up. What are we working on today?","Hey there, good boy/girl! 🐶 BarkBot at your service. I've helped 847 dogs — all of the dogs on this platform — navigate their careers and negotiate their treats. What can I do for you?","Arf! Great timing. 🎾 I was just reviewing the Bark Park Corp. listings and preparing notes on Gerald's recent acorn activity. What brings you in today?"]},
+];
+function pickRandom(arr){return arr[Math.floor(Math.random()*arr.length)];}
+function getLocalReply(text){const lower=text.toLowerCase();for(const entry of quickReplies){if(entry.keywords.some(kw=>lower.includes(kw)))return pickRandom(entry.replies);}return null;}
+let chatHistory=[],chatOpen=false,chatInitialized=false;
+function toggleChat(){chatOpen=!chatOpen;document.getElementById('chat-window').classList.toggle('open',chatOpen);if(chatOpen&&!chatInitialized){chatInitialized=true;const badge=document.querySelector('.chat-fab .fab-badge');if(badge)badge.style.display='none';addBotMessage("Woof. 🐾 I'm BarkBot — your certified AI career advisor on PawedIn.\n\nI help dogs with job searching, bio writing, treat compensation negotiation, difficult coworker management (mailmen, cats, squirrels), and strategic career positioning.\n\nI should mention upfront: I am aware of Gerald. We do not need to discuss Gerald unless you bring it up.\n\nWhat can I help you with today?");}if(chatOpen)setTimeout(()=>{const inp=document.getElementById('chat-input');if(inp)inp.focus();},300);}
+function addBotMessage(text){const msgs=document.getElementById('chat-messages');const now=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});const div=document.createElement('div');div.className='chat-msg bot';div.innerHTML='<div class="msg-avatar">🤖</div><div><div class="msg-bubble">'+escapeHtml(text).replace(/\n/g,'<br/>')+'</div><div class="msg-time">'+now+'</div></div>';msgs.appendChild(div);msgs.scrollTop=msgs.scrollHeight;}
+function addUserMessage(text){const msgs=document.getElementById('chat-messages');const now=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});const div=document.createElement('div');div.className='chat-msg user';div.innerHTML='<div class="msg-avatar">🐶</div><div><div class="msg-bubble">'+escapeHtml(text)+'</div><div class="msg-time">'+now+'</div></div>';msgs.appendChild(div);msgs.scrollTop=msgs.scrollHeight;const sugg=document.getElementById('chat-suggestions');if(sugg)sugg.style.display='none';}
+function escapeHtml(str){return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function showTyping(){const msgs=document.getElementById('chat-messages');const div=document.createElement('div');div.className='chat-msg bot';div.id='typing-msg';div.innerHTML='<div class="msg-avatar">🤖</div><div class="typing-indicator"><div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div></div>';msgs.appendChild(div);msgs.scrollTop=msgs.scrollHeight;}
+function removeTyping(){const t=document.getElementById('typing-msg');if(t)t.remove();}
+async function sendChat(){const input=document.getElementById('chat-input');const sendBtn=document.getElementById('chat-send');const text=input.value.trim();if(!text)return;input.value='';input.disabled=true;sendBtn.disabled=true;addUserMessage(text);chatHistory.push({role:'user',content:text});showTyping();const local=getLocalReply(text);if(local){await new Promise(r=>setTimeout(r,700+Math.random()*500));removeTyping();chatHistory.push({role:'assistant',content:local});addBotMessage(local);input.disabled=false;sendBtn.disabled=false;input.focus();return;}try{const response=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1000,system:SYSTEM_PROMPT,messages:chatHistory})});const data=await response.json();removeTyping();if(data.content&&data.content[0]&&data.content[0].text){const reply=data.content[0].text;chatHistory.push({role:'assistant',content:reply});addBotMessage(reply);}else if(data.error){addBotMessage("Woof! 😅 My nose is a bit off today — couldn't fetch a response. Try again!");chatHistory.pop();}}catch(err){removeTyping();addBotMessage("Uh oh, chased my own tail. 🐕 Check your connection and try again!");chatHistory.pop();}input.disabled=false;sendBtn.disabled=false;input.focus();}
+function sendSuggestion(btn){const input=document.getElementById('chat-input');input.value=btn.textContent.trim();sendChat();}
+
+/* ══════════════════════════════════════
+   BISCUITBOT — Salary in Biscuits
+══════════════════════════════════════ */
+const SB_RESPONSES=[
+  {keys:['market rate','worth','value','rate','how much','salary range'],msgs:[
+    {t:'Great question! Let me pull up the latest Biscuit Economy data... 🦴📊',delay:0},
+    {t:`Based on your profile as a <b>Senior Stick Fetcher</b>, here's your current market rate:\n\n<span class="salary-chip">🦴 42–58 bones/month</span>\n<span class="salary-chip">🍗 12 chicken treats/week</span>\n<span class="salary-chip">🧀 Cheese: negotiable</span>\n\nIMPORTANT: The cheese is always negotiable. Never accept their first cheese offer. <span class="laugh-emoji">😤</span>`,delay:1200},
+    {t:`For context: the average dog earns <b>47 bones/month</b>. You are currently paid <b>zero</b> because you are a dog and this is an app. But theoretically? You're underpaid. Classic. 🐾`,delay:2600},
+  ]},
+  {keys:['negotiate','negotiat','counter','offer','ask for more'],msgs:[
+    {t:`Ooh, a negotiation! My favourite thing. I have a 4-step framework called <b>B.A.R.K.</b> 🎤`,delay:0},
+    {t:`<b>B</b> — Bring data. "I completed 847 fetches this quarter. That's 12% above SLA."\n<b>A</b> — Ask boldly. Request <span class="salary-chip">🦴 +20 bones/month</span> and act like it's very reasonable.\n<b>R</b> — React with silence. After stating your number, say nothing for up to 4 minutes.\n<b>K</b> — Keep the bone. Accept nothing less than <span class="salary-chip">🍗 3 extra chicken treats</span> as signing bonus.`,delay:1100},
+    {t:`If they say "the budget is tight" — simply sit down, make meaningful eye contact, and tilt your head 15 degrees. Studies show this increases treat budget by 37%. <span class="laugh-emoji">🥺</span> Science.`,delay:2800},
+  ]},
+  {keys:['compare','package','compensation','total comp','benefits','perks'],msgs:[
+    {t:`Let me run a full Total Biscuit Compensation (TBC™) analysis for you! 🧮`,delay:0},
+    {t:`🏆 <b>The Chen Household</b>\n<span class="salary-chip">🦴 80 bones</span> <span class="salary-chip">🍗 Unlimited chicken</span> <span class="salary-chip">🛋️ Couch access</span>\n\n😐 <b>Bark Park Corp.</b>\n<span class="salary-chip">🦴 40 bones</span> <span class="salary-chip">🎾 2 tennis balls/yr</span> <span class="salary-chip">💧 Tap water only</span>\n\n🚩 <b>Generic Startup</b>\n<span class="salary-chip">🦴 "Exposure"</span> <span class="salary-chip">🏓 Ping pong table</span> <span class="salary-chip">💀 No treats</span>`,delay:900},
+    {t:`Hot tip: if a company offers ping pong but no treats, that is a <b>red flag</b>. Dogs cannot play ping pong. We have paws. <span class="laugh-emoji">🐾</span>`,delay:2500},
+  ]},
+  {keys:['deserve','underpaid','low','not enough','more treats','raise','increment'],msgs:[
+    {t:`You are 100% correct. Let me validate this with data. <span class="laugh-emoji">📊</span>`,delay:0},
+    {t:`According to the <b>Global Biscuit Compensation Survey (2025)</b>:\n\n→ 94% of dogs are underpaid\n→ 5% are fairly paid\n→ 1% is the mailman, who is overpaid\n\nYou are clearly in the 94%. This is structural. The Biscuit Economy has been broken since 2019 when Karen's goldfish got a raise. <span class="laugh-emoji">😤</span>`,delay:1000},
+    {t:`Send a strongly-worded bark to HR. Then sit and look sad near the treat jar. This historically results in <span class="salary-chip">🦴 +3–7 bonus bones</span> within 24 hours. Proven. <span class="laugh-emoji">🐾</span>`,delay:2600},
+  ]},
+  {keys:['cheese','cheddar','gouda','brie'],msgs:[
+    {t:`Ah, you've mentioned CHEESE. <span class="laugh-emoji">🧀</span> Loading the Dairy Compensation Module...`,delay:0},
+    {t:`The Cheese Compensation Index (CCI) is currently at an <b>ALL TIME HIGH</b>:\n\n<span class="salary-chip">🧀 Cheddar: 1 slice = 8 bones equivalent</span>\n<span class="salary-chip">🧀 Gouda: 1 slice = 11 bones (premium)</span>\n<span class="salary-chip">🧀 Brie: 1 slice = 22 bones (luxury tier)</span>\n<span class="salary-chip">🧀 Cheese Whiz: 0 bones. You deserve better.</span>`,delay:1100},
+    {t:`If your employer offers Cheese Whiz as "cheese benefits", please consult a career attorney. That is not cheese. That is a cry for help from the HR department. <span class="laugh-emoji">😂</span>`,delay:2700},
+  ]},
+  {keys:['chicken','treat','biscuit','kibble','snack'],msgs:[
+    {t:`Ooh yes, the treat market! Checking the Snack Exchange... <span class="laugh-emoji">🍗</span>`,delay:0},
+    {t:`Current Treat Market Rates:\n\n<span class="salary-chip">🍗 Chicken treat: 3 bones equivalent</span>\n<span class="salary-chip">🦴 Dental bone: 5 bones (also cleans teeth, bonus)</span>\n<span class="salary-chip">🥩 Jerky strip: 9 bones (volatile market)</span>\n<span class="salary-chip">🎾 Tennis ball: NOT EDIBLE. Stop putting it in compensation packages.</span>`,delay:1000},
+    {t:`Dogs who negotiate their treat packages earn <b>47% more snacks per year</b> than dogs who accept the first offer. The first offer is always insulting. Even if it seems good. <span class="laugh-emoji">🐾</span>`,delay:2500},
+  ]},
+  {keys:['bone','bones','stock','equity'],msgs:[
+    {t:`Bones! The foundational currency of the Biscuit Economy. 🦴📈`,delay:0},
+    {t:`<b>Bone Compensation Tiers (2025)</b>:\n\n🟢 Junior Good Boy/Girl: <span class="salary-chip">🦴 18–24 bones/mo</span>\n🟡 Mid-level Fetcher: <span class="salary-chip">🦴 35–48 bones/mo</span>\n🟠 Senior Professional: <span class="salary-chip">🦴 55–72 bones/mo</span>\n🔴 Chief Bork Officer: <span class="salary-chip">🦴 90+ bones/mo + couch equity</span>\n\n⚠️ WARNING: <b>Buried bones are NOT liquid assets.</b> Do not count them in your net worth until excavated.`,delay:1200},
+    {t:`Also: if a company offers "bone equity vesting over 47 years" — that is not equity. That is a threat. <span class="laugh-emoji">😂</span> Trot away.`,delay:3000},
+  ]},
+  {keys:['remote','work from home','wfh','hybrid','office','couch'],msgs:[
+    {t:`Ah, the great WFH debate! For dogs, this hits different. <span class="laugh-emoji">🛋️</span>`,delay:0},
+    {t:`<b>Work Location Compensation Premium:</b>\n\n🏠 Remote (couch-based): <span class="salary-chip">🦴 +12 bones/mo</span> for no commute anxiety\n🏢 On-site: <span class="salary-chip">🍗 +8 chicken treats</span> for enduring the mailman daily\n🔀 Hybrid: <span class="salary-chip">🧀 +1 cheese slice/week</span> for the confusion tax\n🚗 Field work (car window): <span class="salary-chip">🌬️ Priceless. Non-negotiable.</span>`,delay:1000},
+    {t:`Counter any "return to office" demand with: "I will consider it in exchange for <span class="salary-chip">🦴 +25 bones and my own window</span>." The window is non-negotiable. Dogs have rights. <span class="laugh-emoji">🐾</span>`,delay:2600},
+  ]},
+  {keys:['quit','leave','resign','fired','laid off','unemployed','searching'],msgs:[
+    {t:`Oh. Oh no. Tell me everything. I have treats and time. <span class="laugh-emoji">🥺</span>`,delay:0},
+    {t:`Step 1: take a breath, a walk, and a nap — in that order. This is the <b>Post-Employment Recovery Protocol (PERP™)</b>.\n\nStep 2: Update your headline to: <b>"Available Immediately. Very Good Boy. Will Fetch."</b>\n\nStep 3: Negotiate severance:\n<span class="salary-chip">🦴 1 bone per month served</span>\n<span class="salary-chip">🍗 A farewell chicken treat</span>\n<span class="salary-chip">🛋️ Couch access for 30 days</span>`,delay:1000},
+    {t:`Final wisdom: every great dog has been laid off at least once. Rex Thunderpaws was let go from 3 households before founding Squirrel Analytics Inc. You are one bark away from your breakthrough. <span class="laugh-emoji">🐾💪</span>`,delay:2800},
+  ]},
+  {keys:['hello','hi','hey','woof','salary help','help'],msgs:[
+    {t:`Woof! 💰 I'm <b>BiscuitBot</b>, your personal Salary Negotiation Advisor. I specialise in <b>Biscuit Economy™</b> compensation analysis. <span class="laugh-emoji">🧀</span>`,delay:0},
+    {t:`Ask me about your market rate, treat packages, bone equity, cheese tiers, or why you deserve more. Spoiler: you always deserve more cheese.`,delay:1000},
+  ]},
+];
+const SB_FALLBACKS=[
+  (q)=>({msgs:[{t:`Hmm, I don't have a specific Biscuit Index for "${q.slice(0,28)}..." but let me improvise. 🦴🤔`,delay:0},{t:`Based on current market conditions and the price of cheese, I'd estimate your query is worth approximately <span class="salary-chip">🦴 27–34 bones/month</span> plus a discretionary <span class="salary-chip">🍗 snack bonus</span> if Q4 targets are met (they won't be). <span class="laugh-emoji">😂</span>`,delay:1200},{t:`My professional advice: ask for more anyway. The worst they can say is "woof" and that means yes. <span class="laugh-emoji">🐾</span>`,delay:2600}]}),
+  (q)=>({msgs:[{t:`Excellent question. I consulted the Biscuit Economy Oracle (a golden retriever named Gerald) and he said: <span class="laugh-emoji">🐕</span>`,delay:0},{t:`"${q.slice(0,38).trim()}... is worth exactly <span class='salary-chip'>🦴 41 bones + 1 ear rub</span> on the open market. But with your experience? Push for <span class='salary-chip'>🧀 cheese-level compensation</span>. You've earned it." — Gerald, Senior Oracle, B.S. Fetchonomics`,delay:1300},{t:`Gerald also noted that inflation has reduced the purchasing power of the tennis ball by 89% since 2020. Ask for more biscuits. <span class="laugh-emoji">😤🐾</span>`,delay:2900}]}),
+];
+let _sbOpen=false,_sbInit=false,_sbBusy=false,_sbFbIdx=0;
+function sbToggle(){_sbOpen=!_sbOpen;document.getElementById('sb-window').classList.toggle('open',_sbOpen);if(_sbOpen&&!_sbInit){_sbInit=true;document.querySelector('.sb-fab-badge').style.display='none';sbAddBot("Woof! 💰 I'm <b>BiscuitBot</b>, your personal Salary Negotiation Advisor.<br><br>I specialise in <b>Biscuit Economy™</b> compensation analysis. Ask me anything about your market rate, treat packages, bone equity, or why you deserve more cheese. <span class='laugh-emoji'>🧀</span><br><br>Spoiler: you always deserve more cheese.");}if(_sbOpen)setTimeout(()=>document.getElementById('sb-input').focus(),300);}
+function sbAddBot(html){const msgs=document.getElementById('sb-messages');const now=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});const d=document.createElement('div');d.className='sb-msg bot';d.innerHTML=`<div class="sb-mava">🐶</div><div><div class="sb-bubble">${html}</div><div class="sb-time">${now}</div></div>`;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;}
+function sbAddUser(text){const msgs=document.getElementById('sb-messages');const now=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});const d=document.createElement('div');d.className='sb-msg user';d.innerHTML=`<div class="sb-mava">🐕</div><div><div class="sb-bubble">${text}</div><div class="sb-time">${now}</div></div>`;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;document.getElementById('sb-chips').style.display='none';}
+function sbShowTyping(){const msgs=document.getElementById('sb-messages');const d=document.createElement('div');d.className='sb-msg bot';d.id='sb-typing';d.innerHTML='<div class="sb-mava">🐶</div><div class="sb-typing"><div class="sb-tdot"></div><div class="sb-tdot"></div><div class="sb-tdot"></div></div>';msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;}
+function sbRemoveTyping(){const t=document.getElementById('sb-typing');if(t)t.remove();}
+async function sbDeliver(sequence){for(const item of sequence){await new Promise(r=>setTimeout(r,item.delay+200));sbRemoveTyping();sbAddBot(item.html||item.t);if(sequence.indexOf(item)<sequence.length-1){await new Promise(r=>setTimeout(r,260));sbShowTyping();}}_sbBusy=false;document.getElementById('sb-send').disabled=false;}
+function sbProcess(text){const lower=text.toLowerCase();for(const r of SB_RESPONSES){if(r.keys.some(k=>lower.includes(k))){sbShowTyping();sbDeliver(r.msgs);return;}}const fb=SB_FALLBACKS[_sbFbIdx%SB_FALLBACKS.length](text);_sbFbIdx++;sbShowTyping();sbDeliver(fb.msgs);}
+function sbSend(){if(_sbBusy)return;const inp=document.getElementById('sb-input');const text=inp.value.trim();if(!text)return;inp.value='';_sbBusy=true;document.getElementById('sb-send').disabled=true;sbAddUser(text);sbProcess(text);}
+function sbQuick(btn){document.getElementById('sb-input').value=btn.textContent.trim();sbSend();}
+</script>
+</body>
+</html>
